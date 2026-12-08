@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>keep!</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
+<style>
+:root{
+  --bg:#FFFFFF; --y1:#FFFDF2; --y2:#FFF9DF; --o:#FF8A3D; --o-press:#F07A2C;
+  --ink:#33302A; --sub:#7B7566; --mute:#9A9384; --line:#F5F1E1;
+  --warn:#D9482A; --warn-bg:#FFEAE3; --dd-bg:#FFE9D6; --dd-fg:#D9621C;
+  --font:'Paperlogy','Pretendard','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:var(--font);color:var(--ink);background:#F3F1EA;display:flex;align-items:center;justify-content:center;word-break:keep-all;letter-spacing:-0.3px}
+button,input,select,textarea{font-family:inherit;color:inherit;letter-spacing:inherit}
+button{background:none;border:0;cursor:pointer}
+.phone{width:100%;height:100vh;height:100dvh;background:var(--bg);position:relative;overflow:hidden}
+#app{position:absolute;inset:0;display:flex;flex-direction:column}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 20px 24px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.top-safe{height:44px;flex-shrink:0}
+.bar{height:52px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;padding:0 20px}
+.bar .t{font-size:17px;font-weight:700}
+.icon-btn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin:0 -10px;border-radius:12px;position:relative}
+.icon-btn:active{background:var(--y1)}
+.dot{position:absolute;top:10px;right:11px;width:7px;height:7px;border-radius:4px;background:var(--o)}
+.h1{font-size:27px;font-weight:800;line-height:1.38}
+.h2{font-size:18px;font-weight:700}
+.sub{color:var(--sub)}
+.mute{color:var(--mute)}
+.gap{height:12px;background:var(--y1);margin:20px -20px}
+.row{display:flex;align-items:center}
+.between{display:flex;align-items:center;justify-content:space-between}
+.col{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:14px;padding:13px 0;width:100%;text-align:left}
+.li:active{opacity:.6}
+.li .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.li .tt{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .ts{font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thumb{display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.dday{font-size:13px;font-weight:800;padding:3px 8px;border-radius:6px;background:var(--dd-bg);color:var(--dd-fg);white-space:nowrap}
+.dday.mute{background:transparent;color:var(--sub);font-weight:600;padding:3px 0}
+.dday.warn{background:var(--warn-bg);color:var(--warn)}
+.cta-wrap{flex-shrink:0;padding:10px 20px 30px;background:#fff;display:flex;flex-direction:column;gap:2px}
+.cta{height:56px;border-radius:16px;background:var(--o);color:#fff;font-size:17px;font-weight:700;width:100%;transition:transform .08s,background .1s}
+.cta:active{transform:scale(.98);background:var(--o-press)}
+.cta:disabled{background:#F1ECDD;color:var(--mute)}
+.cta.soft{background:var(--y1);color:var(--ink)}
+.cta.soft:active{background:var(--y2)}
+.text-btn{height:44px;font-size:15px;color:var(--sub);width:100%}
+.chip{height:34px;padding:0 13px;border-radius:17px;font-size:14px;white-space:nowrap;background:var(--y1);flex-shrink:0}
+.chip.on{background:var(--ink);color:#fff;font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+.chips::-webkit-scrollbar{display:none}
+.pill{height:36px;padding:0 12px;border-radius:10px;background:var(--y1);font-size:14px;font-weight:600;display:inline-flex;align-items:center;flex-shrink:0}
+.pill:active{background:var(--y2)}
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line)}
+.tab{padding:10px 0;font-size:16px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--ink);font-weight:700;border-color:var(--ink)}
+.nav{flex-shrink:0;height:84px;border-top:1px solid var(--line);background:#fff;display:flex;justify-content:space-around;padding-top:8px}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:#8E8776;width:70px}
+.nav .ib{width:52px;height:28px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.nav button.on{color:var(--o);font-weight:700}
+.nav button.on .ib{background:var(--y2)}
+.toggle{width:50px;height:30px;border-radius:15px;background:#E4DFCF;position:relative;flex-shrink:0;transition:background .15s}
+.toggle::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:12px;background:#fff;transition:left .15s;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.toggle.on{background:var(--o)}
+.toggle.on::after{left:23px}
+.input{width:100%;height:50px;border-radius:14px;background:var(--y1);border:1px solid transparent;padding:0 16px;font-size:16px;outline:none}
+.input:focus{border-color:var(--o);background:#fff}
+textarea.input{height:96px;padding:12px 16px;resize:none;line-height:1.5}
+.label{font-size:13px;color:var(--sub);margin:16px 0 6px;display:block}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;height:44px;border-radius:12px;background:var(--y1);font-size:15px}
+.seg button.on{background:var(--ink);color:#fff;font-weight:700}
+/* overlays */
+.dim{position:absolute;inset:0;background:rgba(30,25,15,.45);z-index:40;animation:fade .18s}
+.sheet{position:absolute;left:8px;right:8px;bottom:8px;background:#fff;border-radius:28px;padding:28px 22px 18px;z-index:41;display:flex;flex-direction:column;animation:up .22s cubic-bezier(.2,.8,.2,1);max-height:88%;overflow-y:auto}
+.banner{position:absolute;left:10px;right:10px;top:12px;background:rgba(255,255,255,.98);border-radius:20px;padding:14px;z-index:60;box-shadow:0 10px 30px rgba(70,55,20,.18);display:flex;gap:12px;animation:drop .25s cubic-bezier(.2,.8,.2,1)}
+.toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(51,48,42,.94);color:#fff;font-size:14px;padding:12px 18px;border-radius:14px;z-index:70;white-space:nowrap;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@keyframes drop{from{transform:translateY(-30px);opacity:0}}
+.ticket{border-radius:24px;border:1px solid var(--line);overflow:hidden;box-shadow:0 12px 32px rgba(90,70,30,.08);background:#fff}
+.perf{border-top:2px dashed var(--line);margin:0 18px}
+.map{position:relative;height:100%;background:#F4F2E8;overflow:hidden}
+.road{position:absolute;background:#fff}
+.mlayer{position:absolute;left:-30%;top:-30%;width:160%;height:160%;transform-origin:50% 38%;transition:transform .18s ease-out;--iz:1}
+.mlayer.drag{transition:none}
+.mlabel{position:absolute;font-size:12px;font-weight:600;color:#A69D88;white-space:nowrap;transform:translate(-50%,-50%) scale(var(--iz))}
+.zoom{position:absolute;right:20px;z-index:3;display:flex;flex-direction:column;background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.1);overflow:hidden}
+.zoom button{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.zoom button:disabled{opacity:.3}
+.zoom button+button{border-top:1px solid var(--line)}
+.mpin{position:absolute;transform:translate(-50%,-100%) scale(var(--iz));transform-origin:50% 100%;background:#fff;border-radius:12px;padding:6px 10px;font-size:13px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.15);white-space:nowrap}
+.mpin.hot{background:var(--o);color:#fff}
+.me{position:absolute;width:20px;height:20px;border-radius:10px;background:#2F6FE4;border:4px solid #fff;box-shadow:0 0 0 14px rgba(47,111,228,.14);transform:translate(-50%,-50%) scale(var(--iz))}
+.melabel{position:absolute;transform:translate(-50%,0) scale(var(--iz));transform-origin:50% 0;background:#2F6FE4;color:#fff;font-size:12px;font-weight:700;padding:4px 8px;border-radius:8px;white-space:nowrap}
+.progress{height:6px;border-radius:3px;background:var(--y1);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--o);border-radius:3px;transition:width .2s}
+.check{width:24px;height:24px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid #E4DFCF}
+.check.on{background:var(--o);border-color:var(--o)}
+.demo-tag{font-size:11px;font-weight:700;color:var(--dd-fg);background:var(--dd-bg);padding:2px 6px;border-radius:5px}
+.empty{padding:48px 0;text-align:center;color:var(--sub);font-size:15px;line-height:1.6}
+
+
+/* ===== keep! theme ===== */
+:root{ --bg:#FFFDF2; --y2:#FFF6DE; --line:#F2ECDA; --dd-bg:#FFE9D6; --dd-fg:#E8681C; --font:'Pretendard','Paperlogy','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif; }
+#app{background:var(--bg)}
+.scroll{position:relative}
+.scroll .bar{margin:0 -20px}
+.hero{position:absolute;left:0;right:0;top:0;background:var(--o);border-radius:0 0 32px 32px;pointer-events:none}
+.ontop{position:relative}
+.bar.w{color:#fff}
+.bar.w .t{color:#fff}
+.bar.w .icon-btn:active{background:rgba(255,255,255,.18)}
+.logo-w{font-size:24px;font-weight:900;letter-spacing:-1px;font-style:italic}
+.big-n{font-size:46px;font-weight:900;letter-spacing:-1.5px;line-height:1.15}
+.big-n small{font-size:22px;font-weight:800;margin-left:2px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px}
+.card.lift{box-shadow:0 14px 30px rgba(170,80,10,.10);border-color:#fff}
+.li.card{padding:13px 14px;gap:12px}
+.li .tb{font-size:11px;color:var(--mute);font-weight:600}
+.warnrow{background:var(--warn-bg)!important;border-color:transparent!important}
+.cream-card{background:var(--y2);border-radius:24px;padding:30px 20px 26px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.cream-banner{margin-top:14px;background:var(--y2);border-radius:24px;padding:18px 18px;display:flex;align-items:center;justify-content:space-between;overflow:visible}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.tile{background:var(--y2);border-radius:20px;padding:12px 0 10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--ink)}
+.tile b{color:var(--o)}
+.tile:active{transform:scale(.97)}
+.tile-ic{width:34px;height:34px;border-radius:17px;display:flex;align-items:center;justify-content:center}
+.sec{display:flex;align-items:center;justify-content:space-between;margin:26px 0 10px}
+.irow{padding:14px 0;font-size:14px;width:100%}
+.irow+.irow{border-top:1px solid var(--line)}
+.ticket{border:0;box-shadow:0 16px 36px rgba(150,70,10,.12)}
+.perf{position:relative;border-top:2px dashed #EADFC4;margin:0}
+.perf::before,.perf::after{content:'';position:absolute;top:-11px;width:20px;height:20px;border-radius:10px;background:var(--bg)}
+.perf::before{left:-10px}.perf::after{right:-10px}
+.ptabs{display:flex;gap:6px;margin-top:4px}
+.ptab{height:34px;padding:0 14px;border-radius:17px;font-size:13px;color:var(--sub);background:#fff;border:1px solid var(--line)}
+.ptab.on{background:var(--o);border-color:var(--o);color:#fff;font-weight:700}
+.chip{background:#fff;border:1px solid var(--line);font-size:13px;height:32px}
+.chip.on{background:var(--dd-bg);border-color:var(--dd-bg);color:var(--dd-fg);font-weight:700}
+.pill{background:var(--y2);border-radius:12px;font-size:13px;height:34px}
+.pill.o{background:var(--o);color:#fff}
+.pill.o:active{background:var(--o-press)}
+.cta.soft{background:#fff;border:1px solid var(--line)}
+.cta.soft:active{background:var(--y2)}
+.cta-wrap{background:var(--bg)}
+.input{background:#fff;border:1px solid var(--line)}
+.seg button{background:#fff;border:1px solid var(--line)}
+.seg button.on{background:var(--o);border-color:var(--o)}
+.gap{background:transparent;height:6px;margin:14px -20px}
+.dday{border-radius:8px}
+.nav{border-top:1px solid var(--line)}
+.nav button.on .ib{background:var(--dd-bg)}
+.check{border-color:#E9E1CB;background:#fff}
+.check.on{background:var(--o);border-color:var(--o)}
+.msheet{position:absolute;left:0;right:0;bottom:0;max-height:54%;background:var(--bg);border-radius:26px 26px 0 0;box-shadow:0 -8px 24px rgba(120,80,20,.08);padding:10px 20px 14px;overflow-y:auto;scrollbar-width:none}
+.go-card{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:14px 16px;border-radius:20px;background:var(--o);color:#fff}
+.mpin{border-radius:14px;border:1px solid var(--line)}
+.mpin.hot{border-color:var(--o)}
+.pose{width:44px;height:44px;border-radius:22px;background:var(--y2);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.stats{display:flex;padding:16px 0}
+.stats button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.stats button+button{border-left:1px solid var(--line)}
+.stats b{font-size:22px;font-weight:900}
+.stats span{font-size:12px;color:var(--sub)}
+.mhead{display:block;font-size:13px;margin:22px 0 8px 4px}
+.lg-big{font-size:52px;font-weight:900;line-height:1.2;letter-spacing:-2px;margin-top:22px;white-space:nowrap}
+.hl{background:linear-gradient(transparent 62%,#FFE07A 62%)}
+.last-tag{position:absolute;right:12px;top:-9px;background:#33302A;color:#fff;font-size:10px;font-weight:700;padding:3px 7px;border-radius:8px}
+.banner img{border-radius:10px}
+
+#app.lg-intro .lgi{animation:lgUp .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+#app.lg-intro .hl{background-size:0% 100%;background-repeat:no-repeat;background-image:linear-gradient(transparent 62%,#FFE07A 62%);background-color:transparent;animation:lgHl .5s ease-out 1s forwards}
+#app.lg-intro .cta-wrap.lgi{animation:none;opacity:0;transform:translateY(40px);pointer-events:none}
+#app.lg-intro.lg-ready .cta-wrap.lgi{opacity:1;transform:none;pointer-events:auto;transition:opacity .45s ease-out,transform .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes lgUp{from{opacity:0;transform:translateY(22px)}}
+@keyframes lgHl{to{background-size:100% 100%}}
+.lockbc{position:relative;width:100%;height:116px;border-radius:14px;overflow:hidden}
+.lockbc-bars{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#33302A 0 2px,#fff 2px 5px,#33302A 5px 6px,#fff 6px 9px);filter:blur(5px);opacity:.35}
+.lockbc-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:rgba(255,253,242,.55)}
+
+
+/* KEEP! responsive layout & motion refinement */
+:root { --tsafe:max(20px,env(safe-area-inset-top,0px)); --ease-out:cubic-bezier(.22,.75,.25,1); --safe-top:env(safe-area-inset-top,0px); --safe-bottom:env(safe-area-inset-bottom,0px); }
+html,body { width:100%; height:100%; overflow:hidden; }
+body { min-height:0; }
+.phone { container-type:inline-size; width:100%; height:100vh; height:100dvh; max-height:none; isolation:isolate; }
+#app { min-width:0; min-height:0; }
+#overlay { position:absolute; inset:0; pointer-events:none; z-index:30; }
+#overlay > * { pointer-events:auto; }
+.scroll { min-height:0; min-width:0; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+.row > *, .between > *, .col > * { min-width:0; }
+img { max-width:100%; image-rendering:auto; }
+.top-safe { height:var(--tsafe); }
+.nav { height:auto; min-height:64px; padding:8px 0 max(12px,var(--safe-bottom)); }
+.nav button { width:auto; flex:1; min-width:0; }
+.nav .ib { max-width:100%; transition:background .2s var(--ease-out),transform .2s var(--ease-out); }
+.cta-wrap { padding-bottom:max(16px,var(--safe-bottom)); }
+.sheet { max-height:calc(100% - max(24px,var(--safe-top))); bottom:0; left:0; right:0; border-radius:26px 26px 0 0; padding-bottom:max(20px,var(--safe-bottom)); overscroll-behavior:contain; animation:sheetIn .29s var(--ease-out) both; }
+.dim { animation:fade .22s ease both; }
+.sheet.closing { animation:sheetOut .18s ease-in both; }
+.dim.closing { animation:fadeOut .18s ease-in both; }
+/* Notification: compositor-friendly entrance and exit, without abrupt removal. */
+.banner {
+  top:max(12px,var(--safe-top)); animation:none;
+  opacity:0; transform:translate3d(0,calc(-100% - 32px - var(--safe-top)),0) scale(.98);
+  transform-origin:50% 0%;
+  transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .28s ease-out;
+}
+.banner.visible { opacity:1; transform:translate3d(0,0,0) scale(1); }
+.banner.closing {
+  opacity:0; transform:translate3d(0,calc(-100% - 32px - var(--safe-top)),0) scale(.98);
+  transition:transform .40s cubic-bezier(.4,0,.55,1),opacity .34s cubic-bezier(.4,0,.8,1);
+  pointer-events:none!important;
+}
+.toast { max-width:calc(100% - 28px); white-space:normal; text-align:center; bottom:calc(88px + var(--safe-bottom)); animation:fade .2s ease both; }
+.map { touch-action:none; }
+.msheet { overscroll-behavior:contain; }
+.mlayer { will-change:transform; transition:transform .24s var(--ease-out); }
+.mlayer.drag { transition:none; }
+.cta,.tile,.pill,.chip,.ptab,.icon-btn,.li,.nav button { touch-action:manipulation; transition:transform .16s var(--ease-out),background-color .18s ease,color .18s ease,opacity .16s ease; }
+.cta:active,.tile:active,.pill:active,.nav button:active { transform:scale(.97); }
+.route-enter > .scroll,.route-enter > .bar,.route-enter > .cta-wrap { animation:routeIn .24s var(--ease-out) both; }
+@keyframes routeIn { from { opacity:.45; transform:translateY(7px) } to { opacity:1;transform:none } }
+@keyframes sheetIn { from { opacity:.75;transform:translateY(100%) } to {opacity:1;transform:none} }
+@keyframes sheetOut { to {opacity:.5;transform:translateY(100%)} }
+@keyframes fadeOut {to{opacity:0}}
+/* Login: keep the character in document flow; no fixed Y coordinate. */
+#app[data-s=login],#app[data-s=splash],#app[data-s=intro] { background:#fff; }
+.login-scroll { display:flex;flex-direction:column;padding:clamp(12px,3vh,26px) 26px 0;overflow-y:auto; }
+.lg-big { font-size:min(52px,13.3cqw); margin-top:clamp(10px,2.8vh,22px); white-space:normal; }
+.kp-stage { flex:1 1 auto; min-height:100px; max-height:200px; margin-top:auto; display:flex; align-items:flex-end; justify-content:flex-end; padding:16px 0 8px; }
+.kp { position:relative; width:clamp(104px,36%,150px); height:100%; max-height:164px; flex-shrink:0; pointer-events:none; }
+.kp-slot { position:absolute; left:0; right:0; top:0; bottom:8px; display:flex; justify-content:center; align-items:flex-end; }
+.kp-slot img { display:block; height:100%; max-height:146px; width:auto; max-width:100%; object-fit:contain; transform-origin:50% 100%; }
+.kp-shadow { position:absolute; left:50%; bottom:2px; width:62%; height:12px; margin-left:-31%; border-radius:50%; background:radial-gradient(closest-side,rgba(150,95,30,.30),rgba(150,95,30,.12) 60%,rgba(150,95,30,0)); filter:blur(1.5px); }
+.kp-front { opacity:0; }
+/* 로그인 화면이 열릴 때마다: 일정한 걸음으로 천천히 걸어와 → 잠깐 멈춤 → 정면 */
+:is(#app[data-s=login],#app[data-s=splash],#app[data-s=intro]) .kp { animation:kpWalk 3s linear .25s both; }
+:is(#app[data-s=login],#app[data-s=splash],#app[data-s=intro]) .kp-side img { animation:kpStep .5s ease-in-out .25s 6; }
+:is(#app[data-s=login],#app[data-s=splash],#app[data-s=intro]) .kp-side { animation:kpSideOut .22s ease-in 3.5s forwards; }
+:is(#app[data-s=login],#app[data-s=splash],#app[data-s=intro]) .kp-front { animation:kpFrontIn .5s cubic-bezier(.3,1.5,.5,1) 3.5s forwards; }
+:is(#app[data-s=login],#app[data-s=splash],#app[data-s=intro]) .kp-shadow { animation:kpShadowStep .5s ease-in-out .25s 6, kpShadowTurn .5s cubic-bezier(.3,1.5,.5,1) 3.5s forwards; }
+@keyframes kpWalk { 0%{transform:translateX(190%)} 82%{transform:translateX(12%);animation-timing-function:cubic-bezier(.2,.6,.35,1)} 100%{transform:none} }
+@keyframes kpStep { 0%,50%,100%{transform:translateY(0) rotate(0)} 25%{transform:translateY(-6px) rotate(-3deg)} 75%{transform:translateY(-6px) rotate(2.5deg)} }
+@keyframes kpShadowStep { 0%,50%,100%{transform:none;opacity:1} 25%,75%{transform:scale(.8,.7);opacity:.6} }
+@keyframes kpShadowTurn { 0%{transform:none} 60%{transform:scale(1.1,.7);opacity:.6} 100%{transform:scaleX(1.32);opacity:1} }
+@keyframes kpSideOut { to{opacity:0;transform:scaleX(.6)} }
+@keyframes kpFrontIn { 0%{opacity:0;transform:scaleX(.6) translateY(4px)} 60%{opacity:1;transform:scaleX(1.05) translateY(-5px)} 100%{opacity:1;transform:none} }
+#app.lg-intro .hl { animation-delay:.45s; }
+#app.lg-intro .cta-wrap.lgi { transform:translateY(14px); }
+#app.lg-intro.lg-ready .cta-wrap.lgi { transition:opacity .28s ease,transform .32s var(--ease-out); }
+@media (max-width:360px) { .scroll{padding-left:16px;padding-right:16px;} .scroll .bar{margin-left:-16px;margin-right:-16px;} .gap,.chips{margin-left:-16px;margin-right:-16px;} .chips{padding-left:16px;padding-right:16px;} .bar{padding-left:16px;padding-right:16px;} .cta-wrap{padding-left:16px;padding-right:16px;} .tiles{gap:5px;} .tile{font-size:11px;} .ptabs{flex-wrap:wrap;} .ptab{padding:0 10px;} .login-scroll{padding:12px 20px 0;} }
+@media (max-height:690px) { :root{--tsafe:max(12px,env(safe-area-inset-top,0px));} .login-scroll{padding-top:10px;} .lg-big{font-size:min(46px,12cqw);margin-top:10px;} .login-scroll .sub{margin-top:8px!important;} .kp-stage{min-height:92px;padding:0;} #app[data-s=login] .cta-wrap,#app[data-s=splash] .cta-wrap,#app[data-s=intro] .cta-wrap{gap:6px!important;padding-top:6px;padding-bottom:max(10px,var(--safe-bottom));} #app[data-s=login] .cta-wrap .cta,#app[data-s=splash] .cta-wrap .cta,#app[data-s=intro] .cta-wrap .cta{height:44px!important;} }
+@media (orientation:landscape) and (max-height:520px) { .login-scroll{overflow-y:auto;} .kp-stage{min-height:90px;} .nav{min-height:52px;padding-bottom:5px;} .sheet{max-height:95%;} }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important; } .kp-side{opacity:0!important;} .kp-front{opacity:1!important;} .kp{transform:none!important;} }
+
+
+@media (orientation:landscape) and (max-height:520px) and (min-width:560px) {
+ #app:is([data-s=login],[data-s=splash],[data-s=intro]) { display:grid; grid-template-columns:1fr 1fr; align-items:stretch; }
+ #app:is([data-s=login],[data-s=splash],[data-s=intro]) > .top-safe { display:none; }
+ #app:is([data-s=login],[data-s=splash],[data-s=intro]) > .login-scroll { padding:20px 16px 8px; }
+ #app:is([data-s=login],[data-s=splash],[data-s=intro]) > .cta-wrap { justify-content:center; padding:12px 16px; min-height:0; overflow:auto; }
+}
+
+/* Keep the original opening mascot, with text-first interior screens. */
+.plain-noti-icon{display:flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:11px;background:var(--o);color:#fff}
+.detail-hint{font-size:15px;line-height:1.45;font-weight:600;color:#fff;margin:4px 0 16px;text-align:left}
+.cream-card{padding:24px 20px}
+.cream-banner{padding:16px 18px}
+
+/* 휴대폰 틀 없이 화면 그대로: 폰에서는 꽉 차게, 넓은 화면에서는 가운데 한 줄로 */
+html,body{background:var(--bg)}
+body{display:block;align-items:stretch;justify-content:flex-start}
+.phone{margin:0 auto;border-radius:0!important;box-shadow:none!important;transform:none!important}
+@media (min-width:600px) and (min-height:521px){ .phone{width:min(100%, calc(100dvh * 390 / 844));max-width:none} }
+</style>
+</head>
+<body>
+<div class="phone"><div id="app"></div><div id="overlay"></div></div>
+<input type="file" id="filePick" accept="image/*" multiple hidden>
+<script>
+/* ============================================================
+   keep! — 프로토타입 (단일 HTML)
+   데이터는 이 브라우저의 localStorage에만 저장돼요.
+   ============================================================ */
+const IMG = {"m_front":"data:image/webp;base64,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","m_side":"data:image/webp;base64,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","wm_orange":"data:image/webp;base64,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"};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won = n => (Number(n)||0).toLocaleString('ko-KR') + '원';
+const DAY = 864e5;
+const today0 = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
+const iso = d => { const x = new Date(d); return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`; };
+const plusDays = n => iso(new Date(today0().getTime() + n*DAY));
+const ddayOf = c => c.expiresAt ? Math.round((new Date(c.expiresAt+'T00:00:00') - today0())/DAY) : null;
+const fmtDate = s => { if(!s) return ''; const d = new Date(s+'T00:00:00'); return `${d.getMonth()+1}월 ${d.getDate()}일`; };
+const fmtFull = s => { if(!s) return '확인 필요'; const d = new Date(s+'T00:00:00'); return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})`; };
+const uid = () => Math.random().toString(36).slice(2,10);
+
+/* ---------- 아이콘 ---------- */
+const P = {
+ home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+ ticket:'<path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4z"/><path d="M15 6v12" stroke-dasharray="2 2.6"/>',
+ pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+ chev:'<path d="m9 6 6 6-6 6"/>', down:'<path d="m6 9 6 6 6-6"/>', back:'<path d="m15 6-6 6 6 6"/>', close:'<path d="M6 6l12 12M18 6 6 18"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>', sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>',
+ cup:'<path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M11 3v2M14 3v2"/>',
+ store:'<path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v2a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 11z"/><path d="M5 13v7h14v-7"/><path d="M10 20v-4h4v4"/>',
+ bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+ cake:'<path d="M4 20h16v-7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/><path d="M4 15c2 1.5 4 1.5 6 0s4-1.5 6 0 3 1 4 .5"/><path d="M12 11V7"/><path d="M12 4.5c.8.8.8 1.7 0 2.5-.8-.8-.8-1.7 0-2.5z"/>',
+ gift:'<rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13"/><path d="M12 8c-2-4-6-4-6-1.5S9 8 12 8zM12 8c2-4 6-4 6-1.5S15 8 12 8z"/>',
+ copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+ expand:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+ locate:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>', check:'<path d="m5 12 5 5 9-10"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
+ edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m14 6 4 4"/>', undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+ walk:'<circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M8 11l4-4 3 3 3 1M12 7l-1 6"/>',
+};
+P.lock = '<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>';
+const isGuest = () => S.user === 'guest';
+const ic = (n, s=22, c='currentColor', w=1.9) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+const KIND = { cafe:['#EADFCF','#7A5A3A','cup'], cvs:['#DCE8F4','#3E6A95','store'], beauty:['#F5E1E4','#A2505E','bag'], bakery:['#F7E9CC','#94661C','cake'], voucher:['#FFEBD9','#E06F24','ticket'] };
+const KIND_LABEL = { cafe:'카페', cvs:'편의점', beauty:'뷰티', bakery:'베이커리', voucher:'상품권' };
+const BRANDS = { '스타벅스':'cafe','투썸플레이스':'bakery','이디야커피':'cafe','메가MGC커피':'cafe','CU':'cvs','GS25':'cvs','세븐일레븐':'cvs','올리브영':'beauty','파리바게뜨':'bakery','배스킨라빈스':'bakery' };
+const thumb = (c, size=44, r=22) => {
+  const [bg, fg, icon] = KIND[c.kind] || KIND.voucher;
+  if (c.image && size >= 48) return `<div class="thumb" style="width:${size}px;height:${size}px;border-radius:${Math.min(r,14)}px;background:${bg}"><img src="${c.image}" alt=""></div>`;
+  return `<div class="thumb" style="width:${size}px;height:${size}px;border-radius:${r}px;background:${bg}">${ic(icon, Math.round(size*.46), fg, 1.8)}</div>`;
+};
+const ddayBadge = c => {
+  if (c.status === 'NEEDS_REVIEW' || !c.expiresAt) return `<span class="dday warn">확인 필요</span>`;
+  const d = ddayOf(c);
+  if (d < 0) return `<span class="dday mute">만료</span>`;
+  const label = d === 0 ? 'D-day' : `D-${d}`;
+  return `<span class="dday ${d > 7 ? 'mute' : ''}">${label}</span>`;
+};
+
+/* ---------- 데모 데이터 ---------- */
+const MY_PLACE = '강남역 4번 출구';
+const STORES = [
+  { id:'s1', brand:'스타벅스', name:'스타벅스 강남역사거리점', dist:90, x:60, y:34, hours:'07:00 – 22:00' },
+  { id:'s2', brand:'CU', name:'CU 강남역4번출구점', dist:60, x:36, y:44, hours:'24시간' },
+  { id:'s3', brand:'올리브영', name:'올리브영 강남역점', dist:210, x:28, y:36, hours:'10:00 – 22:00' },
+  { id:'s4', brand:'GS25', name:'GS25 강남대로점', dist:340, x:55, y:47, hours:'24시간' },
+  { id:'s5', brand:'파리바게뜨', name:'파리바게뜨 강남역점', dist:420, x:72, y:32, hours:'07:30 – 23:00' },
+  { id:'s6', brand:'이디야커피', name:'이디야커피 테헤란로점', dist:520, x:79, y:42, hours:'08:00 – 21:00' },
+];
+const demoCoupons = () => [
+  { brand:'CU', product:'바나나우유 교환권', kind:'cvs', type:'교환권', exp:1, from:'지수', barcode:'880112345678' },
+  { brand:'스타벅스', product:'아메리카노 Tall', kind:'cafe', type:'교환권', exp:3, from:'엄마', message:'커피 한 잔 하고 힘내!', barcode:'9001234567890123' },
+  { brand:'올리브영', product:'금액권 10,000원', kind:'beauty', type:'금액권', amount:10000, balance:6500, exp:6, from:'은비', barcode:'5021987654321' },
+  { brand:'GS25', product:'모바일 상품권 5,000원', kind:'voucher', type:'금액권', amount:5000, balance:5000, exp:24, from:'회사', barcode:'7700456123987' },
+  { brand:'파리바게뜨', product:'생크림 케이크 교환권', kind:'bakery', type:'교환권', exp:40, from:'회사 동기들', barcode:'3300112255667' },
+  { brand:'이디야커피', product:'카페라떼 R', kind:'cafe', type:'교환권', exp:null, review:true, from:'', barcode:'6600998877001' },
+].map(d => ({ id:uid(), brand:d.brand, product:d.product, kind:d.kind, type:d.type, amount:d.amount||null, balance:d.balance ?? null,
+  barcode:d.barcode, expiresAt:d.exp===null?null:plusDays(d.exp), from:d.from, message:d.message||'', status:d.review?'NEEDS_REVIEW':'ACTIVE',
+  usedAt:null, createdAt:Date.now(), image:null, isDemo:true }));
+const demoHistory = () => [
+  { id:uid(), brand:'투썸플레이스', product:'스트로베리 초콜릿 생크림', kind:'bakery', type:'교환권', barcode:'1100223344556', expiresAt:plusDays(20), from:'회사 동기들', message:'', status:'USED', usedAt:Date.now()-4*DAY, createdAt:Date.now()-30*DAY, isDemo:true },
+  { id:uid(), brand:'배스킨라빈스', product:'파인트 아이스크림', kind:'bakery', type:'교환권', barcode:'2200334455667', expiresAt:plusDays(-3), from:'민호', message:'', status:'ACTIVE', usedAt:null, createdAt:Date.now()-60*DAY, isDemo:true },
+];
+
+/* ---------- 상태 ---------- */
+const DEFAULT_SETTINGS = { nearby:true, expiry:true, radius:150, days:[7,3,1,0], quiet:[23,8], notifTime:10 };
+let S = load() || { onboarded:false, user:null, coupons:[], notifs:[], settings:{...DEFAULT_SETTINGS}, lastNotified:{}, lastScan:null, expiryLog:{} };
+let R = { name:'splash', params:{} };
+let UI = { mapZoomI:1, mapPan:{x:0,y:0}, walletTab:'active', walletKind:'all', walletQuery:'', walletSort:'dday', scan:null, openedCoupon:null, mapSel:null };
+
+function load(){ try { return JSON.parse(localStorage.getItem('keep-v1')); } catch(e){ return null; } }
+function save(){ try { localStorage.setItem('keep-v1', JSON.stringify(S)); } catch(e){ /* 저장 공간이 없거나 막힌 경우 메모리에서만 유지 */ } }
+
+function refreshStatuses(){
+  S.coupons.forEach(c => { if (c.status === 'ACTIVE' && c.expiresAt && ddayOf(c) < 0) c.status = 'EXPIRED'; });
+}
+const active = () => S.coupons.filter(c => c.status === 'ACTIVE' || c.status === 'NEEDS_REVIEW');
+const usable = () => S.coupons.filter(c => c.status === 'ACTIVE');
+const storesFor = c => STORES.filter(s => s.brand === c.brand).sort((a,b) => a.dist - b.dist);
+const couponsAt = s => usable().filter(c => c.brand === s.brand).sort((a,b) => ddayOf(a) - ddayOf(b));
+
+/* ---------- 유효기간 알림 (앱 실행 시 오늘 해당분 생성) ---------- */
+function runExpiryCheck(){
+  if (!S.settings.expiry) return;
+  const key = iso(today0());
+  const same = {};
+  usable().forEach(c => {
+    const d = ddayOf(c);
+    if (S.settings.days.includes(d)) { (same[d] = same[d] || []).push(c); }
+  });
+  Object.entries(same).forEach(([d, list]) => {
+    const logKey = key + ':' + d;
+    if (S.expiryLog[logKey]) return;
+    S.expiryLog[logKey] = true;
+    const first = list[0];
+    const title = Number(d) === 0 ? `${first.product}, 오늘까지 쓸 수 있어요` : `${first.product}${list.length>1?` 외 ${list.length-1}개`:''}가 ${d==1?'내일':d+'일 뒤'} 만료돼요`;
+    pushNotif({ type:'expiry', couponId:first.id, title, body: first.from ? `${first.from}님이 보낸 선물` : first.brand }, false);
+  });
+  save();
+}
+
+/* ---------- 알림 ---------- */
+function pushNotif(n, showBanner=true){
+  const item = { id:uid(), time:Date.now(), read:false, ...n };
+  S.notifs.unshift(item); S.notifs = S.notifs.slice(0, 60); save();
+  if (showBanner) banner(item);
+  return item;
+}
+let bannerTimer, bannerSequence = 0;
+function dismissBanner(el = $('#bn')) {
+  if (!el) return Promise.resolve();
+  if (el._dismissPromise) return el._dismissPromise;
+  if (el === $('#bn')) clearTimeout(bannerTimer);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.remove(); return Promise.resolve();
+  }
+  el._dismissPromise = new Promise(resolve => {
+    let fallback;
+    const finish = () => {
+      clearTimeout(fallback);
+      el.removeEventListener('transitionend', onEnd);
+      el.remove(); resolve();
+    };
+    const onEnd = e => { if (e.target === el && e.propertyName === 'transform') finish(); };
+    el.addEventListener('transitionend', onEnd);
+    el.classList.add('closing');
+    el.setAttribute('aria-hidden','true');
+    fallback = setTimeout(finish, 460);
+  });
+  return el._dismissPromise;
+}
+async function banner(n){
+  const sequence = ++bannerSequence;
+  const previous = $('#bn');
+  if (previous) await dismissBanner(previous);
+  if (sequence !== bannerSequence) return;
+  const actions = n.type === 'ask' ? `<div class="row" style="gap:8px;margin-top:10px"><button class="pill o" data-a="askYes" data-id="${n.couponId}" data-n="${n.id}">사용했어요</button><button class="pill" data-a="askNo" data-n="${n.id}">아직이요</button></div>` : '';
+  $('#overlay').insertAdjacentHTML('beforeend', `<div class="banner" id="bn" role="status" aria-live="polite" data-a="openNotif" data-n="${n.id}">
+    <span class="plain-noti-icon" style="width:40px;height:40px">${ic('bell',22,'#fff',2)}</span>
+    <div class="col" style="flex:1;gap:2px"><div class="between"><b style="font-size:13px">keep!</b><span class="mute" style="font-size:12px">지금</span></div>
+    <span style="font-size:14px;line-height:1.45;font-weight:700">${esc(n.title)}</span>${n.body?`<span class="sub" style="font-size:13px">${esc(n.body)}</span>`:''}${actions}</div></div>`);
+  const el = $('#bn');
+  // Commit the initial state, then let the browser interpolate the entrance.
+  void el.offsetWidth;
+  el.classList.add('visible');
+  clearTimeout(bannerTimer);
+  const enterMs = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 420;
+  bannerTimer = setTimeout(() => dismissBanner(el), enterMs + (n.type === 'ask' ? 9000 : 3000));
+}
+function toast(msg){
+  $('#tst')?.remove();
+  $('#overlay').insertAdjacentHTML('beforeend', `<div class="toast" id="tst">${esc(msg)}</div>`);
+  setTimeout(() => $('#tst')?.remove(), 2200);
+}
+const inQuiet = () => { const h = new Date().getHours(); const [a,b] = S.settings.quiet; return a > b ? (h >= a || h < b) : (h >= a && h < b); };
+
+/* ---------- 라우팅 ---------- */
+function go(name, params={}){
+  if (R.name === 'detail' && name !== 'detail' && UI.openedCoupon) scheduleAsk(UI.openedCoupon);
+  const previous = R.name; R = { name, params }; closeSheet(true); render(previous !== name);
+}
+function render(navigate=false){
+  refreshStatuses();
+  const app = $('#app'); const changed = navigate || app.dataset.s !== R.name;
+  const previousScroll = !changed ? app.querySelector('.scroll')?.scrollTop || 0 : 0;
+  const previousMapScroll = !changed ? app.querySelector('.msheet')?.scrollTop || 0 : 0;
+  const fn = SCREENS[R.name] || SCREENS.home;
+  app.dataset.s = R.name; app.className = '';
+  app.innerHTML = fn(R.params);
+  if (previousScroll && app.querySelector('.scroll')) app.querySelector('.scroll').scrollTop = previousScroll;
+  if (previousMapScroll && app.querySelector('.msheet')) app.querySelector('.msheet').scrollTop = previousMapScroll;
+  if (changed && R.name !== 'splash') app.classList.add('route-enter');
+  after[R.name]?.();
+}
+const after = {};
+
+/* ---------- 공통 조각 ---------- */
+const nav = on => `<div class="nav">${[['home','홈','home'],['wallet','쿠폰함','ticket'],['nearby','주변 매장','pin'],['my','마이','user']].map(([r,l,i]) =>
+  `<button class="${on===r?'on':''}" data-go="${r}"><span class="ib">${ic(i,22)}</span>${l}</button>`).join('')}</div>`;
+const bar = (left='back', title='', right='', white=false) => `<div class="top-safe"></div><div class="bar ${white?'w':''}">
+  ${left ? `<button class="icon-btn" data-a="${left==='close'?'close':'back'}" aria-label="${left==='close'?'닫기':'뒤로'}">${ic(left,24)}</button>` : '<span style="width:24px"></span>'}
+  <span class="t">${title}</span><span style="min-width:24px;text-align:right">${right}</span></div>`;
+const img = (n, w, st='') => `<img src="${IMG[n]}" alt="" style="width:${w}px;${st}">`;
+const sleepCard = (t, s) => `<div class="cream-card"><b style="font-size:17px">${t}</b><span class="sub" style="font-size:14px;line-height:1.6;margin-top:6px">${s}</span></div>`;
+const weekN = () => usable().filter(c => ddayOf(c) <= 7).length;
+const unread = () => S.notifs.some(n => !n.read);
+
+/* ============================================================
+   화면
+   ============================================================ */
+const SCREENS = {};
+
+SCREENS.splash = () => SCREENS.login();
+after.splash = () => {
+  const app = $('#app'); app.classList.add('lg-intro');
+  setTimeout(() => {
+    if (R.name !== 'splash') return;
+    app.classList.add('lg-ready');
+    R = { name:'login', params:{} }; app.dataset.s = 'login';
+  }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 850);
+};
+
+SCREENS.login = () => {
+  const kakao = '<svg width="18" height="18" viewBox="0 0 24 24" fill="#191919" aria-hidden="true"><path d="M12 4C6.9 4 3 7.2 3 11.1c0 2.5 1.6 4.7 4.1 5.9l-.9 3.4 3.9-2.6c.6.1 1.3.1 1.9.1 5.1 0 9-3.2 9-7.1S17.1 4 12 4z"/></svg>';
+  const apple = '<svg width="17" height="17" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8C6.9 7.3 5.3 8.2 4.5 9.700c-1.7 2.9-.4 7.200 1.200 9.500.8 1.100 1.700 2.400 2.900 2.300 1.200 0 1.600-.7 3-.7s1.800.7 3 .7c1.300 0 2.100-1.100 2.800-2.200.9-1.300 1.300-2.500 1.300-2.600-.1 0-2.300-.9-2.300-4.100zM14.200 5.600c.6-.8 1.100-1.800 1-2.900-.9 0-2.100.6-2.700 1.400-.6.700-1.100 1.800-1 2.800 1 .1 2.100-.5 2.700-1.300z"/></svg>';
+  const google = '<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.900-1.700 3-4.300 3-7.300z"/><path fill="#34A853" d="M12 22c2.700 0 5-.9 6.600-2.400l-3.200-2.500c-.9.600-2 1-3.400 1-2.600 0-4.800-1.800-5.600-4.100H3.100v2.600A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.400 14c-.2-.6-.3-1.300-.3-2s.1-1.400.3-2V7.400H3.100a10 10 0 0 0 0 9.200L6.400 14z"/><path fill="#EA4335" d="M12 5.900c1.500 0 2.800.5 3.800 1.500l2.900-2.900A10 10 0 0 0 3.100 7.400L6.400 10c.8-2.300 3-4.100 5.600-4.100z"/></svg>';
+  const last = S.lastProvider;
+  const tag = p => last === p ? '<span class="last-tag">최근 로그인</span>' : '';
+  const b = (st, icon, label, p) => `<button class="cta" style="height:54px;font-size:16px;position:relative;${st}" data-a="login" data-p="${p}">${tag(p)}<span class="row" style="gap:8px;justify-content:center">${icon}${label}</span></button>`;
+  return `<div class="top-safe"></div><div class="scroll login-scroll">
+    <div class="lgi" style="--d:.1s">${img('wm_orange',96)}</div>
+    <div class="lg-big lgi" style="--d:.25s">선물은 <span style="color:var(--o)">킵,</span><br>만료는 <span class="hl">스킵.</span></div>
+    <p class="sub lgi" style="font-size:15px;margin-top:18px;--d:.45s">잊고 있던 기프티콘, 이제 놓치지 마세요</p>
+    <div class="kp-stage"><div class="kp" aria-hidden="true"><span class="kp-shadow"></span>
+      <span class="kp-slot kp-side"><img src="${IMG.m_side}" alt=""></span>
+      <span class="kp-slot kp-front"><img src="${IMG.m_front}" alt=""></span></div></div>
+  </div>
+  <div class="cta-wrap lgi" style="gap:10px;background:#fff;--d:.28s">
+    ${b('background:#FEE500;color:#191919', kakao, '카카오로 계속하기', 'kakao')}
+    ${b('background:#111;color:#fff', apple, 'Apple로 계속하기', 'apple')}
+    ${b('background:#fff;color:var(--ink);border:1px solid #ECE6D3', google, 'Google로 계속하기', 'google')}
+    <button class="text-btn" style="text-decoration:underline;text-underline-offset:3px;height:36px" data-a="login" data-p="guest">로그인 없이 둘러볼게요</button>
+    <p class="row" style="justify-content:center;gap:4px;font-size:12px;color:var(--dd-fg);font-weight:600">${ic('lock',13,'var(--dd-fg)',2.2)}둘러보기에서는 바코드를 쓸 수 없어요</p>
+    <p class="mute" style="font-size:11px;text-align:center;margin-top:2px">이 프로토타입은 실제 로그인을 하지 않아요.</p></div>`;
+};
+SCREENS.intro = SCREENS.login;
+
+/* 사진첩 권한 → 스캔 */
+SCREENS.permPhoto = () => SCREENS.home() ;
+after.permPhoto = () => openSheet(`
+  <div class="between" style="align-items:flex-end"><div style="font-size:22px;font-weight:800;line-height:1.4">사진첩에서 기프티콘을<br>찾아볼까요?</div></div>
+  <p class="sub" style="font-size:15px;line-height:1.6;margin-top:10px">사진은 휴대폰 밖으로 나가지 않아요.<br>기프티콘이 아닌 사진은 저장하지 않아요.</p>
+  <div class="col" style="gap:4px;margin-top:26px">
+  <button class="cta" data-a="scanDemo">사진 접근 허용하기</button>
+  <button class="text-btn" data-a="pickPhotos">직접 고를게요</button></div>
+  <p class="mute" style="font-size:12px;text-align:center;margin-top:4px">웹 프로토타입이라 '허용'은 데모 사진첩을 살펴봐요.</p>`, true);
+
+SCREENS.scanning = () => {
+  const sc = UI.scan || { done:0, total:1284, found:[] };
+  const pct = Math.round(sc.done / sc.total * 100);
+  return `<div class="scroll" style="padding-top:0">
+    <div class="hero" style="height:calc(300px + var(--tsafe) - 20px)"></div>
+    <div class="ontop">${bar('close','','',true)}
+    <p style="font-size:14px;margin-top:10px;color:#FFE3CC">사진 ${sc.total.toLocaleString()}장 중 <span id="scDone">${sc.done.toLocaleString()}</span>장 확인</p>
+    <div class="h1" style="margin-top:6px;color:#fff">선물을 찾고 있어요</div>
+    
+    <div class="progress" style="margin-top:26px;background:rgba(255,255,255,.3)"><i id="scBar" style="width:${pct}%;background:#fff"></i></div>
+    <p style="font-size:13px;margin-top:10px;color:#FFE3CC">앱을 닫아도 이어서 찾아요</p>
+    <div class="card" style="margin-top:34px;padding:16px 16px 6px"><b style="font-size:15px">찾은 선물 <span id="scN" style="color:var(--o)">${sc.found.length}</span></b>
+    <div id="scList">${sc.found.map(c => `<div class="li">${thumb(c,40,20)}<div class="tx"><span class="tt" style="font-size:15px">${esc(c.product)}</span><span class="ts">${esc(c.brand)}</span></div><span style="font-size:13px;font-weight:700;color:var(--o)">방금</span></div>`).join('') || '<p class="mute" style="font-size:14px;padding:12px 0">아직 찾는 중이에요…</p>'}</div></div></div></div>
+    <div class="cta-wrap"><button class="cta soft" data-a="${sc.paused?'scanResume':'scanPause'}">${sc.paused?'이어서 찾기':'잠깐 멈추기'}</button></div>`;
+};
+let scanTimer;
+function startDemoScan(){
+  const pool = demoCoupons();
+  UI.scan = { done:0, total:1284, found:[], pool, paused:false };
+  go('scanning'); tickScan();
+}
+function tickScan(){
+  clearTimeout(scanTimer);
+  const sc = UI.scan; if (!sc || sc.paused || R.name !== 'scanning') return;
+  sc.done = Math.min(sc.total, sc.done + 37 + Math.floor(Math.random()*30));
+  const shouldFind = Math.floor(sc.done / sc.total * sc.pool.length);
+  while (sc.found.length < shouldFind) sc.found.push(sc.pool[sc.found.length]);
+  if (sc.done >= sc.total) { sc.found = sc.pool.slice(); S.lastScan = Date.now(); save(); UI.scanSel = Object.fromEntries(sc.found.map(c => [c.id, c.status !== 'NEEDS_REVIEW'])); return go('scanResult'); }
+  const done=$('#scDone'), bar=$('#scBar'), count=$('#scN'), list=$('#scList');
+  if (done) done.textContent=sc.done.toLocaleString();
+  if (bar) bar.style.width=Math.round(sc.done/sc.total*100)+'%';
+  if (count && list && Number(count.textContent)!==sc.found.length) {
+    count.textContent=sc.found.length;
+    list.innerHTML=sc.found.map(c=>`<div class="li">${thumb(c,40,20)}<div class="tx"><span class="tt" style="font-size:15px">${esc(c.product)}</span><span class="ts">${esc(c.brand)}</span></div><span style="font-size:13px;font-weight:700;color:var(--o)">방금</span></div>`).join('');
+  }
+  scanTimer=setTimeout(tickScan,90);
+}
+
+SCREENS.scanResult = () => {
+  const found = UI.scan?.found || [];
+  const ok = found.filter(c => c.status !== 'NEEDS_REVIEW'), rev = found.filter(c => c.status === 'NEEDS_REVIEW');
+  const sel = UI.scanSel || {};
+  const n = found.filter(c => sel[c.id]).length;
+  const total = UI.scan?.total || 1284;
+  const row = c => `<button class="li card" data-a="scanToggle" data-id="${c.id}">${thumb(c,44,22)}<div class="tx"><span class="tt">${esc(c.product)}</span>
+    <span class="ts">${esc(c.brand)} · ${c.expiresAt ? fmtDate(c.expiresAt)+'까지' : '유효기간 확인 필요'}</span></div>
+    <span class="check ${sel[c.id]?'on':''}">${sel[c.id]?ic('check',14,'#fff',3):''}</span></button>`;
+  const revRow = c => `<button class="li card warnrow" data-a="scanToggle" data-id="${c.id}"><div class="tx"><span class="tt" style="font-size:14px;color:#9B3A20">${esc(c.product)}은 유효기간을 못 읽었어요</span><span class="ts" style="color:#B5644B">등록한 뒤 쿠폰함에서 입력할 수 있어요</span></div>
+    <span class="check ${sel[c.id]?'on':''}">${sel[c.id]?ic('check',14,'#fff',3):''}</span></button>`;
+  if (!found.length) return bar('close') + `<div class="scroll">${sleepCard('기프티콘을 찾지 못했어요','사진을 직접 골라서 추가해 보세요.')}</div><div class="cta-wrap"><button class="cta" data-a="pickPhotos">사진 직접 고르기</button><button class="text-btn" data-a="finishOnboard">나중에 할게요</button></div>`;
+  return `<div class="scroll" style="padding-top:0">
+    <div class="hero" style="height:calc(300px + var(--tsafe) - 20px)"></div>
+    <div class="ontop">${bar('close','<span style="font-size:13px;font-weight:600;color:#FFE3CC">사진첩 스캔 완료</span>','',true)}
+    <div class="h1" style="margin-top:14px;color:#fff">잊고 있던 선물<br>${found.length}개를 찾았어요!</div>
+    <p style="font-size:14px;margin-top:8px;color:#FFE3CC">사진 ${total.toLocaleString()}장을 살펴봤어요</p>
+    
+    <div class="col" style="gap:10px;margin-top:40px">${ok.map(row).join('')}${rev.map(revRow).join('')}</div>
+    <p class="mute" style="font-size:13px;margin-top:12px">눌러서 킵할 선물을 고를 수 있어요.</p>
+    </div></div><div class="cta-wrap"><button class="cta" data-a="scanRegister" ${n?'':'disabled'}>${n === found.length ? `${n}개 모두 킵하기` : `${n}개 킵하기`}</button><button class="text-btn" data-a="finishOnboard">나중에 할게요</button></div>`;
+};
+
+SCREENS.permNoti = () => SCREENS.home();
+after.permNoti = () => openSheet(`
+  <div style="background:var(--y2);border-radius:18px;padding:14px;display:flex;gap:10px;align-items:center">
+  <span class="plain-noti-icon" style="width:38px;height:38px">${ic('bell',22,'#fff',2)}</span>
+  <div class="col" style="flex:1;gap:2px"><div class="between"><b style="font-size:13px">keep!</b><span class="mute" style="font-size:12px">지금</span></div>
+  <span style="font-size:13px;line-height:1.45">150m 앞 스타벅스에서 아메리카노 Tall을 쓸 수 있어요</span></div></div>
+  <div class="between" style="align-items:flex-end;margin-top:18px"><div style="font-size:22px;font-weight:800;line-height:1.4">매장 앞을 지날 때<br>이렇게 알려드려도 될까요?</div></div>
+  <p class="sub" style="font-size:15px;line-height:1.6;margin-top:10px">같은 매장은 하루에 한 번만 알려요.<br>이동 기록은 남기지 않아요.</p>
+  <div class="col" style="gap:4px;margin-top:26px"><button class="cta" data-a="notiYes">알림 받을게요</button><button class="text-btn" data-a="notiExpiryOnly">유효기간 알림만 받을게요</button></div>`, true);
+
+/* 홈 */
+SCREENS.home = () => {
+  const list = usable();
+  const all = active();
+  const bal = list.filter(c => c.type === '금액권').reduce((s,c) => s + (Number(c.balance)||0), 0);
+  const pick = list.filter(c => storesFor(c).length).sort((a,b) => ddayOf(a) - ddayOf(b))[0];
+  const pickStore = pick && storesFor(pick)[0];
+  const near = STORES.filter(s => couponsAt(s).length).sort((a,b) => a.dist - b.dist).slice(0,2);
+  const soon = list.filter(c => c !== pick && ddayOf(c) <= 7).sort((a,b) => ddayOf(a)-ddayOf(b)).slice(0,3);
+  const review = all.filter(c => c.status === 'NEEDS_REVIEW');
+  const wk = weekN();
+  const head = `<div class="top-safe"></div><div class="bar w"><span class="logo-w">keep!</span><div class="row" style="gap:14px">
+    <button class="icon-btn" data-a="search" aria-label="검색">${ic('search',23)}</button>
+    <button class="icon-btn" data-go="noti" aria-label="알림">${ic('bell',23)}${unread()?'<span class="dot" style="background:#fff"></span>':''}</button></div></div>`;
+  if (!all.length) return `<div class="scroll" style="padding-top:0"><div class="hero" style="height:calc(250px + var(--tsafe) - 20px)"></div><div class="ontop">${head}
+    <div style="position:relative;min-height:88px;padding-bottom:16px;color:#fff"><span style="font-size:14px;color:#FFE3CC">킵해둔 선물</span><div class="big-n">0<small>개</small></div></div>
+    <div style="margin-top:24px">${sleepCard('아직 킵한 선물이 없어요','사진첩을 살펴보거나 직접 추가해 보세요.')}</div>
+    <div class="col" style="gap:8px;margin-top:14px"><button class="cta" data-a="rescan">사진첩 살펴보기</button><button class="cta soft" data-go="edit">직접 추가하기</button></div></div></div>${nav('home')}`;
+  const kinds = [['cafe','카페'],['cvs','편의점'],['beauty','뷰티'],['voucher','금액권']].map(([k,l]) => [k, l, k==='voucher' ? list.filter(c=>c.type==='금액권').length : list.filter(c=>c.kind===k && c.type!=='금액권').length]);
+  const until = c => ddayOf(c)===0?'오늘까지':ddayOf(c)===1?'내일까지':fmtDate(c.expiresAt)+'까지';
+  return `<div class="scroll" style="padding-top:0">
+   <div class="hero" style="height:calc(286px + var(--tsafe) - 20px)"></div>
+   <div class="ontop">${head}
+    <div style="position:relative;min-height:106px;padding-bottom:20px;color:#fff;margin-top:2px">
+      <span style="font-size:14px;color:#FFE3CC">킵해둔 선물</span>
+      <div class="big-n">${list.length}<small>개</small></div>
+      <span style="font-size:13px;color:#FFE3CC">${wk ? `이번 주에 ${wk}개가 만료돼요` : '이번 주 만료되는 선물은 없어요'}${bal?` · 잔액 ${won(bal)}`:''}</span>
+      
+    </div>
+    ${pick ? `<div class="card lift" style="padding:18px">
+      <span class="row" style="gap:5px;font-size:13px;font-weight:700;color:var(--o)">${ic('clock',15,'var(--o)',2.2)}${ddayOf(pick) <= 1 ? '오늘 쓰면 딱 좋아요' : '이번 주에 쓰면 좋아요'}</span>
+      <button class="row" style="gap:14px;margin-top:12px;width:100%;text-align:left" data-a="detail" data-id="${pick.id}">${thumb(pick,46,23)}<div class="col" style="flex:1;gap:3px;min-width:0"><b style="font-size:17px">${esc(pick.product)}</b>
+      <span class="sub" style="font-size:13px">${pick.from?esc(pick.from)+'님이 보낸 선물 · ':''}${until(pick)}</span></div>${ddayBadge(pick)}</button>
+      <div class="row" style="gap:8px;margin-top:16px"><button class="cta soft" style="height:46px;font-size:15px;border-radius:14px;border:0;background:var(--y2)" data-a="mapStore" data-s="${pickStore.id}">${esc(pickStore.brand)}까지 ${pickStore.dist}m</button>
+      <button class="cta" style="height:46px;font-size:15px;border-radius:14px" data-a="detail" data-id="${pick.id}">${isGuest() ? ic('lock',16,'#fff',2.2)+' 바코드 보기' : '바코드 열기'}</button></div></div>` : ''}
+    ${review.length ? `<button class="row warnrow" style="gap:10px;margin-top:10px;width:100%;padding:13px 14px;border-radius:16px;text-align:left" data-a="detail" data-id="${review[0].id}">
+      <span style="flex:1;font-size:14px;color:#9B3A20"><b>${esc(review[0].product)}</b>의 유효기간을 확인해 주세요</span>${ic('chev',16,'#9B3A20',2)}</button>` : ''}
+    ${isGuest() ? `<button class="row card" style="gap:10px;margin-top:10px;width:100%;padding:12px 14px;text-align:left" data-a="goLogin">${ic('lock',18,'var(--dd-fg)',2.2)}<span style="flex:1;font-size:13px;line-height:1.45"><b>둘러보는 중이에요</b><br><span class="sub">바코드는 로그인한 뒤에 쓸 수 있어요</span></span><span class="pill o">로그인</span></button>` : ''}
+    <div class="tiles">${kinds.map(([k,l,n]) => { const [bg,fg,i] = KIND[k]; return `<button class="tile" data-a="wKindGo" data-k="${k}"><span class="tile-ic" style="background:${bg}">${ic(i,18,fg,2)}</span><span>${l} <b>${n}</b></span></button>`; }).join('')}</div>
+    ${near.length ? `<div class="sec"><span class="h2">근처에서 쓸 수 있어요</span><button class="sub" style="font-size:13px" data-go="nearby">지도 보기</button></div><p class="mute" style="font-size:12px;margin:-6px 0 8px">${MY_PLACE} 기준</p>
+    <div class="col" style="gap:10px">${near.map(s => { const cs = couponsAt(s); return `<button class="li card" data-a="mapStore" data-s="${s.id}">${thumb(cs[0],44,22)}<div class="tx"><span class="tt">${esc(s.name)}</span><span class="ts">${s.dist}m · ${esc(cs[0].product)}${cs.length>1?` 외 ${cs.length-1}개`:''}</span></div>${ic('chev',18,'#CBC4B1',2)}</button>`; }).join('')}</div>` : ''}
+    ${soon.length ? `<div class="sec"><span class="h2">곧 만료돼요</span><button class="sub" style="font-size:13px" data-go="wallet">전체 보기</button></div>
+    <div class="col" style="gap:10px">${soon.map(c => `<button class="li card" data-a="detail" data-id="${c.id}">${thumb(c,44,22)}<div class="tx"><span class="tt">${esc(c.product)}</span><span class="ts">${c.from?esc(c.from)+'님이 보낸 선물 · ':''}${fmtDate(c.expiresAt)}까지</span></div>${ddayBadge(c)}</button>`).join('')}</div>` : ''}
+   </div>
+  </div>${nav('home')}`;
+};
+
+/* 쿠폰함 */
+function walletItems(){
+  const t = UI.walletTab;
+  let list = S.coupons.filter(c => t === 'active' ? (c.status === 'ACTIVE' || c.status === 'NEEDS_REVIEW') : t === 'used' ? c.status === 'USED' : c.status === 'EXPIRED');
+  if (UI.walletKind !== 'all') list = list.filter(c => UI.walletKind === 'voucher' ? c.type === '금액권' : c.kind === UI.walletKind);
+  const q = UI.walletQuery.trim();
+  if (q) list = list.filter(c => (c.brand + c.product + (c.from||'')).toLowerCase().includes(q.toLowerCase()));
+  const s = UI.walletSort;
+  list.sort((a,b) => s === 'dday' ? ((ddayOf(a) ?? -999) - (ddayOf(b) ?? -999)) : s === 'recent' ? b.createdAt - a.createdAt : (b.balance||b.amount||0) - (a.balance||a.amount||0));
+  if (s === 'dday') list.sort((a,b) => (a.status==='NEEDS_REVIEW') - (b.status==='NEEDS_REVIEW'));
+  return list;
+}
+function walletRows(){
+  const list = walletItems();
+  if (!list.length) {
+    if (UI.walletQuery) return `<div class="empty">검색 결과가 없어요</div>`;
+    const t = UI.walletTab;
+    const card = t === 'active' ? sleepCard('쓸 수 있는 선물이 없어요','새로 받은 기프티콘을 킵해 보세요.')
+      : t === 'used' ? sleepCard('아직 사용한 선물이 없어요','선물을 쓰고 나면 여기에 차곡차곡 쌓여요.')
+      : sleepCard('만료된 선물이 없어요','선물의 유효기간을 계속 확인해 드릴게요.');
+    return card + `<div class="card row" style="gap:12px;padding:14px 16px;margin-top:12px"><span style="flex:1;font-size:14px;line-height:1.45;font-weight:600">사진첩에 새로 저장한<br>기프티콘이 있나요?</span><button class="pill o" data-a="rescan">살펴보기</button></div>`;
+  }
+  return list.map(c => {
+    let sub = c.status === 'NEEDS_REVIEW' ? '<span style="color:var(--warn)">유효기간 확인이 필요해요</span>' :
+      c.type === '금액권' ? `잔액 ${won(c.balance)} · ${fmtDate(c.expiresAt)}까지` : `${c.from?'from. '+esc(c.from)+' · ':''}${fmtDate(c.expiresAt)}까지`;
+    let right = ddayBadge(c);
+    if (c.status === 'USED') { sub = `${new Date(c.usedAt).getMonth()+1}월 ${new Date(c.usedAt).getDate()}일에 사용`; right = `<span class="pill" data-a="restore" data-id="${c.id}">${ic('undo',15)}&nbsp;되돌리기</span>`; }
+    if (c.status === 'EXPIRED') { sub = `${fmtDate(c.expiresAt)}에 만료됐어요`; right = `<span class="dday mute">만료</span>`; }
+    const dim = c.status==='USED'||c.status==='EXPIRED';
+    return `<button class="li card" data-a="detail" data-id="${c.id}" style="${dim?'opacity:.72':''}">${thumb(c,46,23)}<div class="tx"><span class="tb">${esc(c.brand)}</span><span class="tt" style="${dim?'color:var(--sub)':''}">${esc(c.product)}</span><span class="ts">${sub}</span></div>${right}</button>`;
+  }).join('');
+}
+SCREENS.wallet = () => {
+  const counts = { active: active().length, used: S.coupons.filter(c=>c.status==='USED').length, expired: S.coupons.filter(c=>c.status==='EXPIRED').length };
+  const base = S.coupons.filter(c => UI.walletTab === 'active' ? (c.status==='ACTIVE'||c.status==='NEEDS_REVIEW') : UI.walletTab==='used' ? c.status==='USED' : c.status==='EXPIRED');
+  const kinds = [['all','전체',base.length]].concat(['cafe','cvs','beauty','bakery'].map(k => [k, KIND_LABEL[k], base.filter(c=>c.kind===k && c.type!=='금액권').length])).concat([['voucher','금액권',base.filter(c=>c.type==='금액권').length]]).filter(k => k[0]==='all' || k[2] || k[0]===UI.walletKind);
+  const sortLabel = { dday:'만료 임박순', recent:'최근 등록순', amount:'금액 높은순' }[UI.walletSort];
+  const wk = weekN();
+  return `<div class="top-safe"></div><div class="bar"><span style="font-size:22px;font-weight:800">쿠폰함</span><div class="row" style="gap:14px">
+    <button class="icon-btn" data-a="toggleSearch" aria-label="검색">${ic('search',24)}</button><button class="icon-btn" data-go="edit" aria-label="직접 추가">${ic('plus',24)}</button></div></div>
+    <div class="scroll" style="padding-top:0">
+    <div id="searchBox" style="display:${UI.searchOpen?'block':'none'};margin-bottom:10px"><input class="input" id="q" placeholder="브랜드, 상품, 보낸 사람 검색" value="${esc(UI.walletQuery)}" aria-label="쿠폰 검색"></div>
+    <div class="ptabs">${[['active','쓸 수 있는'],['used','사용 완료'],['expired','만료']].map(([k,l]) => `<button class="ptab ${UI.walletTab===k?'on':''}" data-a="wTab" data-k="${k}">${l} ${counts[k]}</button>`).join('')}</div>
+    ${UI.walletTab==='active' && wk && !UI.walletQuery ? `<div class="cream-banner"><div class="col" style="gap:4px"><span style="font-size:12px;font-weight:700;color:var(--o)">이번 주 만료 ${wk}개</span><b style="font-size:16px;line-height:1.45">만료되기 전에<br>미리 알려드릴게요</b></div></div>` : ''}
+    ${base.length ? `<div class="chips" style="margin-top:14px">${kinds.map(([k,l,n]) => `<button class="chip ${UI.walletKind===k?'on':''}" data-a="wKind" data-k="${k}">${l} ${n}</button>`).join('')}</div>
+    <div class="between" style="margin:14px 0 10px"><span class="sub" style="font-size:14px" id="wCount">${walletItems().length}개</span><button class="row sub" style="gap:2px;font-size:14px" data-a="wSort">${sortLabel}${ic('down',15)}</button></div>` : '<div style="height:16px"></div>'}
+    <div id="wList" class="col" style="gap:10px">${walletRows()}</div></div>${nav('wallet')}`;
+};
+after.wallet = () => {
+  const q = $('#q'); if (!q) return;
+  if (UI.searchOpen) q.focus();
+  q.addEventListener('input', e => { UI.walletQuery = e.target.value; $('#wList').innerHTML = walletRows(); $('#wCount').textContent = walletItems().length + '개'; });
+};
+
+/* 상세 */
+SCREENS.detail = ({ id }) => {
+  const c = S.coupons.find(x => x.id === id); if (!c) return SCREENS.wallet();
+  const st = storesFor(c)[0];
+  const isUsable = c.status === 'ACTIVE' || c.status === 'NEEDS_REVIEW';
+  const head = c.status === 'USED' ? '<span class="dday mute">사용 완료</span>' : ddayBadge(c);
+  const statusHint = isGuest() && isUsable ? '로그인하면 바코드를 확인할 수 있어요' : c.status === 'USED' ? '사용이 완료된 선물이에요' : c.status === 'EXPIRED' ? '유효기간이 지난 선물이에요' : c.status === 'NEEDS_REVIEW' ? '유효기간을 확인해 주세요' : '매장에서 바코드를 보여주세요';
+  return `<div class="scroll" style="padding-top:0">
+    <div class="hero" style="height:calc(250px + var(--tsafe) - 20px);border-radius:0 0 28px 28px"></div>
+    <div class="ontop">${bar('back', '', `<button style="font-size:15px;color:#fff;font-weight:600" data-a="editC" data-id="${c.id}">수정</button>`, true)}
+    <p class="detail-hint">${statusHint}</p>
+    <div class="ticket" style="${c.status==='USED'||c.status==='EXPIRED'?'filter:saturate(.5)':''}">
+    <div style="padding:20px 22px 18px;background:var(--y2)"><div class="between"><span class="sub" style="font-size:13px;font-weight:700">${esc(c.brand)}</span>${head}</div>
+    <div style="font-size:23px;font-weight:800;margin-top:6px;line-height:1.3">${esc(c.product)}</div>
+    ${c.from || c.message ? `<div class="sub" style="font-size:13px;margin-top:4px">${c.from?esc(c.from)+'님이 보낸 선물':''}${c.message?` · "${esc(c.message)}"`:''}</div>` : ''}</div>
+    <div class="perf"></div>
+    <div style="padding:18px 22px 20px;display:flex;flex-direction:column;align-items:center;gap:8px">
+      ${isGuest() ? `<div class="lockbc"><div class="lockbc-bars"></div><div class="lockbc-in">${ic('lock',22,'var(--o)',2.2)}<b style="font-size:15px">로그인하면 바코드를 쓸 수 있어요</b><span class="sub" style="font-size:12px">둘러보기에서는 바코드가 가려져요</span><button class="pill o" style="margin-top:4px" data-a="goLogin">로그인하기</button></div></div><span style="font-size:19px;font-weight:800;letter-spacing:3px;color:#D8CFB8">•••• •••• ••••</span>` : c.barcode ? `<svg id="bc" style="width:100%;height:92px"></svg><span style="font-size:19px;font-weight:800;letter-spacing:3px;font-variant-numeric:tabular-nums">${esc(String(c.barcode).replace(/(\d{4})(?=\d)/g,'$1 '))}</span>` : `<div class="empty" style="padding:24px 0">바코드 번호가 없어요.<br>원본 사진을 보여주거나 번호를 입력해 주세요.</div>`}
+      ${isGuest() ? '' : c.isDemo ? '<span class="demo-tag">데모용 바코드 · 매장에서 쓸 수 없어요</span>' : `<span class="row mute" style="gap:5px;font-size:12px">${ic('sun',14)}밝기를 최대로 올렸어요</span>`}
+    </div></div>
+    <div class="row" style="margin-top:12px;border-radius:18px;background:var(--y2)">
+      ${[['expand','크게 보기','zoom'],['copy','번호 복사','copy'],['image','원본 사진','orig']].map(([i,t,a]) => `<button class="col" style="flex:1;align-items:center;gap:4px;padding:13px 0;font-size:13px" data-a="${a}" data-id="${c.id}">${ic(i,20)}${t}</button>`).join('')}</div>
+    <div class="card" style="margin-top:12px;padding:2px 16px">
+      <div class="between irow"><span class="sub">유효기간</span><span style="${c.expiresAt?'':'color:var(--warn)'}">${fmtFull(c.expiresAt)}</span></div>
+      ${c.type==='금액권' ? `<button class="between irow" data-a="balance" data-id="${c.id}"><span class="sub">남은 금액</span><span class="row" style="gap:4px">${won(c.balance)} / ${won(c.amount)}${ic('edit',16,'#9A9384')}</span></button>` : ''}
+      ${st ? `<button class="between irow" data-a="mapStore" data-s="${st.id}"><span class="sub">가까운 매장</span><span class="row" style="gap:4px">${esc(st.name)} · ${st.dist}m${ic('chev',16,'#CBC4B1',2)}</span></button>` : ''}
+      ${c.status==='USED' ? `<div class="between irow"><span class="sub">사용한 날</span><span>${fmtFull(iso(c.usedAt))}</span></div>` : ''}
+    </div></div></div>
+    <div class="cta-wrap">${isUsable ? (c.status==='NEEDS_REVIEW' ? `<button class="cta" data-a="editC" data-id="${c.id}">유효기간 입력하기</button>` : (isGuest() ? `<button class="cta" data-a="goLogin">${ic('lock',18,'#fff',2.2)} 로그인하고 바코드 쓰기</button>` : `<button class="cta" data-a="useAsk" data-id="${c.id}">킵 완료! 사용했어요</button>`)) : c.status==='USED' ? `<button class="cta soft" data-a="restore" data-id="${c.id}">사용 안 함으로 되돌리기</button>` : `<button class="cta soft" data-a="expiredHelp">연장·환불 가능 여부 확인하기</button>`}</div>`;
+};
+after.detail = () => {
+  if (isGuest() || !$('#bc')) return;
+  const c = S.coupons.find(x => x.id === R.params.id);
+  if (c && (c.status === 'ACTIVE')) UI.openedCoupon = c.id;
+  if (c?.barcode && window.JsBarcode) {
+    try { JsBarcode('#bc', String(c.barcode), { format:'CODE128', displayValue:false, margin:0, height:96, width:2 }); }
+    catch(e){ try { JsBarcode('#bc', String(c.barcode), { format:'CODE128', displayValue:false, margin:0, height:96, width:2 }); } catch(e2){} }
+  } else if (c?.barcode) { $('#bc').outerHTML = '<div style="width:100%;height:96px;background:repeating-linear-gradient(90deg,#222 0 2px,#fff 2px 4px,#222 4px 5px,#fff 5px 8px)"></div>'; }
+};
+let askTimer;
+function scheduleAsk(id){
+  const c = S.coupons.find(x => x.id === id); UI.openedCoupon = null;
+  if (!c || c.status !== 'ACTIVE') return;
+  clearTimeout(askTimer);
+  askTimer = setTimeout(() => {
+    const cur = S.coupons.find(x => x.id === id); if (!cur || cur.status !== 'ACTIVE') return;
+    pushNotif({ type:'ask', couponId:id, title:`방금 연 ${cur.product}, 사용하셨나요?`, body:'매장을 떠난 것 같아요' });
+    if (R.name === 'noti') render();
+  }, 4000);
+}
+
+/* 주변 매장 */
+SCREENS.nearby = () => {
+  const stores = STORES.filter(s => couponsAt(s).length).sort((a,b) => a.dist - b.dist);
+  const sel = UI.mapSel && STORES.find(s => s.id === UI.mapSel);
+  const hot = stores.find(s => ddayOf(couponsAt(s)[0]) <= 1);
+  return `<div style="flex:1;position:relative;overflow:hidden">
+    <div class="map" id="map">
+     <div class="mlayer" id="mapLayer" style="${mapTransform()}">
+      <div class="road" style="top:0;bottom:0;left:49%;width:30px"></div>
+      <div class="road" style="left:49%;right:0;top:37%;height:24px"></div>
+      <div class="road" style="left:0;right:51%;top:37.5%;height:18px;background:#FAF9F3"></div>
+      <div class="road" style="left:0;right:0;top:50%;height:12px;background:#FAF9F3"></div>
+      <div class="road" style="top:0;bottom:0;left:66%;width:12px;background:#FAF9F3"></div>
+      <div class="road" style="top:0;bottom:0;left:30%;width:12px;background:#FAF9F3"></div>
+      <div style="position:absolute;left:58%;top:42%;width:14%;height:6%;border-radius:12px;background:#FFF1D6"></div>
+      <div style="position:absolute;left:33%;top:28%;width:13%;height:7%;border-radius:12px;background:#EFEBDD"></div>
+      <div style="position:absolute;left:62%;top:26%;width:14%;height:6%;border-radius:12px;background:#EFEBDD"></div>
+      <span class="mlabel" style="left:51%;top:29%;writing-mode:vertical-rl">강남대로</span>
+      <span class="mlabel" style="left:68%;top:39.6%">테헤란로</span>
+      <span class="mlabel" style="left:20%;top:39.6%">서초대로</span>
+      <span class="me" style="left:50%;top:38%"></span>
+      <span class="melabel" style="left:50%;top:39.6%">${MY_PLACE}</span>
+      ${STORES.map(s => { const n = couponsAt(s).length; if (!n) return ''; return `<button class="mpin ${sel?.id===s.id?'hot':''}" style="left:${s.x}%;top:${s.y}%" data-a="mapPin" data-s="${s.id}">${esc(s.brand)} ${n}</button>`; }).join('')}
+     </div>
+    </div>
+    <div style="position:absolute;left:20px;right:20px;top:calc(var(--tsafe) + 10px);z-index:3"><button class="row" style="width:100%;height:50px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px rgba(120,80,20,.08);gap:10px;padding:0 16px;font-size:15px;color:var(--mute)" data-a="search">${ic('search',20,'#33302A')}어디서 쓸지 찾아보세요</button>
+      <span class="row" style="display:inline-flex;margin-top:8px;gap:5px;height:30px;padding:0 10px;border-radius:15px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);font-size:13px;font-weight:600">${ic('pin',14,'#2F6FE4',2.2)}현재 위치 · ${MY_PLACE} <span class="mute" style="font-weight:400">(가상)</span></span></div>
+    <button class="icon-btn" style="position:absolute;left:20px;bottom:calc(54% + 12px);z-index:3;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1);margin:0;border-radius:14px" data-a="simWalk" aria-label="근처로 이동해보기">${ic('walk',22)}</button>
+    <div class="zoom" style="bottom:calc(54% + 12px)">
+      <button data-a="zoomIn" id="zIn" aria-label="지도 확대" ${UI.mapZoomI>=ZL.length-1?'disabled':''}>${ic('plus',22)}</button>
+      <button data-a="zoomOut" id="zOut" aria-label="지도 축소" ${UI.mapZoomI<=0?'disabled':''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button data-a="recenter" aria-label="내 위치로">${ic('locate',21)}</button>
+    </div>
+    <div class="msheet">
+      <span style="display:block;margin:0 auto;width:36px;height:4px;border-radius:2px;background:#ECE4CC"></span>
+      ${sel ? storeSheet(sel) : `${hot ? (() => { const c0 = couponsAt(hot)[0]; return `<button class="go-card" data-a="mapPin" data-s="${hot.id}"><span class="col" style="gap:3px;flex:1;text-align:left"><span style="font-size:12px;font-weight:700;color:#FFE3CC">가는 길에 들러요</span><b style="font-size:15px;line-height:1.4">${hot.dist}m 앞 ${esc(hot.brand)}에서 ${ddayOf(c0)===0?'오늘':'내일'} 만료되는<br>${esc(c0.product)}을 쓸 수 있어요</b></span></button>`; })() : ''}
+      <div class="between" style="margin:16px 0 10px"><span class="h2">가까운 매장 ${stores.length}곳</span><button class="sub" style="font-size:12px" data-a="simWalk">근처로 걸어보기 (데모)</button></div>
+      <div class="col" style="gap:10px">${stores.map(s => { const cs = couponsAt(s); const urgent = ddayOf(cs[0]) <= 1; return `<div class="li card"><button class="row" style="gap:12px;flex:1;text-align:left;min-width:0" data-a="mapPin" data-s="${s.id}">${thumb(cs[0],44,22)}<div class="tx"><span class="tt">${esc(s.name)}</span>
+        <span class="ts" style="${urgent?'color:var(--o)':''}">${s.dist}m · ${esc(cs[0].product)}${urgent?(ddayOf(cs[0])===0?' 오늘 만료':' 내일 만료'):cs.length>1?` 외 ${cs.length-1}개`:''}</span></div></button>
+        <button class="pill" data-a="detail" data-id="${cs[0].id}">바코드</button></div>`; }).join('') || sleepCard('근처에서 쓸 수 있는 선물이 없어요','다른 곳으로 이동하면 다시 찾아볼게요.')}</div>`}
+    </div></div>${nav('nearby')}`;
+};
+const ZL = [0.7, 1, 1.4, 2, 2.8];
+function mapTransform(){ const z = ZL[UI.mapZoomI]; return `transform:translate(${UI.mapPan.x}px,${UI.mapPan.y}px) scale(${z});--iz:${(1/z).toFixed(3)}`; }
+function applyMap(drag){
+  const l = $('#mapLayer'); if (!l) return;
+  const z = ZL[UI.mapZoomI], lim = 180 * z;
+  UI.mapPan.x = Math.max(-lim, Math.min(lim, UI.mapPan.x)); UI.mapPan.y = Math.max(-lim, Math.min(lim, UI.mapPan.y));
+  l.classList.toggle('drag', !!drag);
+  l.style.transform = `translate(${UI.mapPan.x}px,${UI.mapPan.y}px) scale(${z})`; l.style.setProperty('--iz', (1/z).toFixed(3));
+  const zi = $('#zIn'), zo = $('#zOut'); if (zi) zi.disabled = UI.mapZoomI >= ZL.length-1; if (zo) zo.disabled = UI.mapZoomI <= 0;
+}
+function zoomBy(d){ const n = Math.max(0, Math.min(ZL.length-1, UI.mapZoomI + d)); if (n === UI.mapZoomI) return;
+  const r = ZL[n] / ZL[UI.mapZoomI]; UI.mapPan = { x: UI.mapPan.x * r, y: UI.mapPan.y * r }; UI.mapZoomI = n; applyMap(); }
+after.nearby = () => {
+  const map = $('#map'); if (!map) return;
+  const pts = new Map(); let st = null, pinch = null;
+  map.addEventListener('pointerdown', e => { pts.set(e.pointerId, { x:e.clientX, y:e.clientY });
+    if (pts.size === 1) st = { x:e.clientX, y:e.clientY, px:UI.mapPan.x, py:UI.mapPan.y, moved:false };
+    if (pts.size === 2) { const [a,b] = [...pts.values()]; pinch = { d: Math.hypot(a.x-b.x, a.y-b.y) }; st = null; } });
+  map.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x:e.clientX, y:e.clientY });
+    if (pinch && pts.size === 2) { const [a,b] = [...pts.values()]; const d = Math.hypot(a.x-b.x, a.y-b.y);
+      if (d / pinch.d > 1.25) { zoomBy(1); pinch.d = d; } else if (d / pinch.d < 0.8) { zoomBy(-1); pinch.d = d; } return; }
+    if (!st) return; const dx = e.clientX - st.x, dy = e.clientY - st.y;
+    if (!st.moved && Math.abs(dx) + Math.abs(dy) > 6) st.moved = true;
+    if (st.moved) { UI.mapPan = { x: st.px + dx, y: st.py + dy }; applyMap(true); } });
+  const end = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null;
+    if (st?.moved) { UI.dragEnded = Date.now(); applyMap(false); } if (!pts.size) st = null; };
+  map.addEventListener('pointerup', end); map.addEventListener('pointercancel', end); map.addEventListener('pointerleave', end);
+  map.addEventListener('wheel', e => { e.preventDefault(); zoomBy(e.deltaY < 0 ? 1 : -1); }, { passive:false });
+};
+function arriveAt(s){
+  const cs = couponsAt(s); if (!cs.length) return;
+  if (!S.settings.nearby) return toast('매장 근처 알림이 꺼져 있어요. 마이에서 켤 수 있어요');
+  if (S.lastNotified[s.id] === iso(today0())) return toast('오늘 이미 알려드린 매장이라 다시 알리지 않아요');
+  if (inQuiet() && !UI.forceQuiet) { UI.pendingStore = s.id; return openSheet(`<div style="font-size:22px;font-weight:800;line-height:1.4">지금은 조용한 시간이라<br>알림을 보내지 않아요</div><p class="sub" style="font-size:15px;line-height:1.6;margin-top:10px">${hh(S.settings.quiet[0])}부터 ${hh(S.settings.quiet[1])}까지는 매장 근처 알림을 쉬어요. 데모로 한 번 보내볼까요?</p><div class="row" style="gap:8px;margin-top:24px"><button class="cta soft" style="flex:1" data-a="closeSheet">괜찮아요</button><button class="cta" style="flex:1.4" data-a="simForce">데모로 보내보기</button></div>`); }
+  UI.forceQuiet = false;
+  S.lastNotified[s.id] = iso(today0()); save();
+  const d = ddayOf(cs[0]);
+  setTimeout(() => pushNotif({ type:'nearby', couponId:cs[0].id, storeId:s.id,
+    title:`${s.brand} 앞이에요! ${cs[0].product}${cs.length>1?` 외 ${cs.length-1}개`:''}를 쓸 수 있어요`,
+    body: d <= 3 ? `${d===0?'오늘':d===1?'내일':d+'일 뒤'} 만료돼요` : `${s.name} · ${MY_PLACE}에서 ${s.dist}m` }), 350);
+}
+function storeSheet(s){
+  const cs = couponsAt(s);
+  return `<div class="between" style="margin-top:14px"><div class="col" style="gap:2px"><span class="h2">${esc(s.name)}</span><span class="sub" style="font-size:13px">${s.dist}m · 도보 ${Math.max(1,Math.round(s.dist/70))}분 · ${s.hours}</span></div><button class="icon-btn" data-a="mapSel" data-s="" aria-label="목록으로">${ic('close',22)}</button></div>
+    <div class="col" style="gap:10px;margin-top:10px">${cs.map(c => `<button class="li card" data-a="detail" data-id="${c.id}">${thumb(c,44,22)}<div class="tx"><span class="tt">${esc(c.product)}</span><span class="ts">${c.type==='금액권'?'잔액 '+won(c.balance)+' · ':''}${fmtDate(c.expiresAt)}까지</span></div>${ddayBadge(c)}</button>`).join('')}</div>
+    <p class="mute" style="font-size:12px;margin:10px 0 4px">일부 특수 매장은 사용이 안 될 수 있어요. 매장에서 한 번 더 확인해 주세요.</p>`;
+}
+
+/* 알림 센터 */
+SCREENS.noti = () => {
+  const groups = { 오늘:[], '이번 주':[], 이전:[] };
+  S.notifs.forEach(n => { const age = (today0() - new Date(new Date(n.time).setHours(0,0,0,0)))/DAY; (age < 1 ? groups['오늘'] : age < 7 ? groups['이번 주'] : groups['이전']).push(n); });
+  const noticeIcons = { ask:'ticket', nearby:'pin', expiry:'clock', found:'search', used:'check' };
+  const row = n => { const t = new Date(n.time); const mins = Math.round((Date.now()-n.time)/60000);
+    const when = mins < 1 ? '방금' : mins < 60 ? `${mins}분 전` : t.toDateString()===new Date().toDateString() ? `${t.getHours()<12?'오전':'오후'} ${((t.getHours()+11)%12)+1}:${String(t.getMinutes()).padStart(2,'0')}` : `${t.getMonth()+1}월 ${t.getDate()}일`;
+    const c = S.coupons.find(x => x.id === n.couponId);
+    const ask = n.type === 'ask' && !n.answered && c?.status === 'ACTIVE' ? `<div class="row" style="gap:8px;margin:10px 0 0 58px"><button class="pill o" data-a="askYes" data-id="${n.couponId}" data-n="${n.id}">사용했어요</button><button class="pill" data-a="askNo" data-n="${n.id}">아직이요</button></div>` : '';
+    return `<div class="card" style="padding:14px 16px;${n.read?'':'border-color:#FFD5B5;background:#FFFBF5'}"><div class="row" style="gap:14px;align-items:flex-start"><span class="pose">${ic(noticeIcons[n.type]||'bell',22,'var(--dd-fg)',2)}</span>
+      <button class="col" style="flex:1;gap:3px;text-align:left" data-a="openNotif" data-n="${n.id}"><span class="mute" style="font-size:12px">${when}</span><span style="font-size:15px;line-height:1.45;font-weight:${n.read?500:700};color:${n.read?'var(--sub)':'var(--ink)'}">${esc(n.title)}</span>${n.body?`<span class="sub" style="font-size:13px">${esc(n.body)}</span>`:''}</button>${n.read?'':'<span style="width:7px;height:7px;border-radius:4px;background:var(--o);margin-top:6px"></span>'}</div>${ask}</div>`; };
+  const body = Object.entries(groups).filter(([,l]) => l.length).map(([k,l]) => `<b class="sub" style="font-size:13px;display:block;margin:18px 0 10px">${k}</b><div class="col" style="gap:10px">${l.map(row).join('')}</div>`).join('');
+  return bar('back','알림', S.notifs.length ? `<button class="sub" style="font-size:14px" data-a="readAll">모두 읽음</button>` : '') + `<div class="scroll">${body || `<div style="margin-top:12px">${sleepCard('아직 받은 알림이 없어요','매장 근처나 만료가 가까워지면<br>미리 알려드릴게요.')}</div>`}</div>`;
+};
+
+/* 마이 */
+SCREENS.my = () => {
+  const used = S.coupons.filter(c => c.status === 'USED').length, expired = S.coupons.filter(c => c.status === 'EXPIRED').length;
+  const have = active().length;
+  const st = S.settings;
+  const row = (t, v, a, right) => `<button class="between" style="padding:15px 0;font-size:15px;width:100%" data-a="${a}"><span>${t}</span>${right || `<span class="row sub" style="gap:4px;font-size:14px">${v}${ic('chev',18,'#CBC4B1',2)}</span>`}</button>`;
+  const daysLabel = st.days.slice().sort((a,b)=>b-a).map(d => d===0?'당일':d+'일').join(' · ') + (st.days.length?' 전':'');
+  const prov = {kakao:'카카오',apple:'Apple',google:'Google'}[S.user];
+  const total = used + expired;
+  const rate = total ? Math.round(used/total*100) : null;
+  return `<div class="scroll" style="padding-top:0">
+   <div class="hero" style="height:calc(250px + var(--tsafe) - 20px)"></div>
+   <div class="ontop">${`<div class="top-safe"></div><div class="bar w"><span style="font-size:22px;font-weight:800">마이</span><span style="font-size:13px;color:#FFE3CC">${prov ? prov+' 로그인' : '둘러보는 중'}</span></div>`}
+    <div style="position:relative;min-height:76px;padding-bottom:16px;color:#fff">
+      <span style="font-size:14px;color:#FFE3CC">${rate === null ? '선물을 쓰면 여기에 기록돼요' : '만료 전에 쓴 비율'}</span>
+      <div class="big-n" style="font-size:40px">${rate === null ? '킵 시작!' : rate + '<small>%</small>'}</div>
+      
+    </div>
+    <div class="card lift stats">
+      <button data-a="wTabGo" data-k="active"><b>${have}</b><span>보유 중</span></button>
+      <button data-a="wTabGo" data-k="used"><b>${used}</b><span>사용 완료</span></button>
+      <button data-a="wTabGo" data-k="expired"><b style="color:${expired?'var(--warn)':'inherit'}">${expired}</b><span>놓친 선물</span></button>
+    </div>
+    <b class="sub mhead">알림</b>
+    <div class="card" style="padding:0 16px">
+    ${row('매장 근처 알림','', 'tNearby', `<span class="toggle ${st.nearby?'on':''}"></span>`)}
+    ${row('알림 반경', st.radius+'m', 'setRadius')}
+    ${row('유효기간 알림', st.expiry ? daysLabel : '끔', 'setDays')}
+    ${row('조용한 시간', `${hh(st.quiet[0])} – ${hh(st.quiet[1])}`, 'setQuiet')}</div>
+    <b class="sub mhead">선물 관리</b>
+    <div class="card" style="padding:0 16px">
+    ${row('사진첩 다시 살펴보기', S.lastScan ? new Date(S.lastScan).toLocaleDateString('ko-KR',{month:'long',day:'numeric'}) : '', 'rescan')}
+    ${row('선물 직접 추가하기', '', 'addManual')}
+    ${row('데이터 관리', '', 'dataSheet')}</div>
+    <b class="sub mhead">계정</b>
+    <div class="card" style="padding:0 16px">
+    ${S.user && S.user !== 'guest'
+      ? row('로그인 정보', '', 'noop', `<span class="sub" style="font-size:14px">${prov}로 로그인</span>`) + row('이 기기에서 로그아웃', '', 'logout', `<span class="row" style="gap:4px;font-size:14px;color:var(--sub)">${ic('chev',18,'#CBC4B1',2)}</span>`)
+      : row('로그인하기', '휴대폰을 바꿔도 쿠폰함 유지', 'goLogin')}</div>
+    <p class="mute" style="font-size:12px;line-height:1.6;margin-top:18px">keep! 프로토타입 · 모든 정보는 이 브라우저에만 저장되고 밖으로 보내지 않아요.</p>
+   </div>
+  </div>${nav('my')}`;
+};
+const hh = h => h === 0 ? '자정' : h < 12 ? `아침 ${h}시` : h === 12 ? '낮 12시' : `밤 ${h-12}시`;
+
+/* 직접 추가 / 수정 */
+SCREENS.edit = ({ id }) => {
+  const c = id ? S.coupons.find(x => x.id === id) : null;
+  const v = c || { brand:'', product:'', type:'교환권', amount:'', balance:'', barcode:'', expiresAt:'', from:'', message:'', image:null };
+  const draft = UI.draft && UI.draft.forId === (id||null) ? UI.draft : (UI.draft = { forId:id||null, ...v });
+  return bar('back', c ? '선물 정보 고치기' : '선물 직접 추가') + `<div class="scroll">
+    <button class="row" style="width:100%;gap:14px;padding:14px;border-radius:16px;background:var(--y1);text-align:left;margin-top:6px" data-a="pickOne">
+      ${draft.image ? `<img src="${draft.image}" alt="" style="width:56px;height:56px;border-radius:12px;object-fit:cover">` : `<span style="width:56px;height:56px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center">${ic('image',24,'var(--o)')}</span>`}
+      <div class="col" style="gap:2px"><b style="font-size:15px">${draft.image ? '사진을 바꿀래요' : '기프티콘 사진 고르기'}</b><span class="sub" style="font-size:13px">${window.BarcodeDetector ? '바코드 번호를 자동으로 읽어요' : '사진은 기기 안에만 저장돼요'}</span></div></button>
+    <label class="label" for="fText">기프티콘에 적힌 글자 붙여넣기 <span class="mute">(선택)</span></label>
+    <textarea class="input" id="fText" placeholder="예) 스타벅스 아메리카노 Tall 유효기간 2026.12.31까지"></textarea>
+    <button class="pill" style="margin-top:8px" data-a="parseText">글자로 자동 채우기</button>
+    <label class="label" for="fBrand">교환처</label>
+    <input class="input" id="fBrand" list="brandList" value="${esc(draft.brand)}" placeholder="예) 스타벅스">
+    <datalist id="brandList">${Object.keys(BRANDS).map(b => `<option value="${b}">`).join('')}</datalist>
+    <label class="label" for="fProduct">상품명</label><input class="input" id="fProduct" value="${esc(draft.product)}" placeholder="예) 아메리카노 Tall">
+    <span class="label">종류</span><div class="seg">${['교환권','금액권'].map(t => `<button data-a="fType" data-k="${t}" class="${draft.type===t?'on':''}">${t}</button>`).join('')}</div>
+    ${draft.type==='금액권' ? `<div class="row" style="gap:8px"><div style="flex:1"><label class="label" for="fAmount">금액</label><input class="input" id="fAmount" inputmode="numeric" value="${esc(draft.amount||'')}" placeholder="10000"></div>
+      <div style="flex:1"><label class="label" for="fBalance">남은 금액</label><input class="input" id="fBalance" inputmode="numeric" value="${esc(draft.balance ?? '')}" placeholder="같으면 비워두세요"></div></div>` : ''}
+    <label class="label" for="fExp">유효기간</label><input class="input" id="fExp" type="date" value="${esc(draft.expiresAt||'')}">
+    <label class="label" for="fBarcode">바코드 번호</label><input class="input" id="fBarcode" inputmode="numeric" value="${esc(draft.barcode||'')}" placeholder="숫자만 입력">
+    <label class="label" for="fFrom">보낸 사람 <span class="mute">(선택)</span></label><input class="input" id="fFrom" value="${esc(draft.from||'')}" placeholder="예) 지수">
+    ${c ? `<button class="text-btn" style="color:var(--warn);margin-top:18px" data-a="deleteC" data-id="${c.id}">이 선물 삭제하기</button>` : ''}
+    </div><div class="cta-wrap"><button class="cta" data-a="saveC" data-id="${c?c.id:''}">${c ? '저장하기' : '추가하기'}</button></div>`;
+};
+function readForm(){
+  const g = id => $('#'+id)?.value?.trim() ?? '';
+  Object.assign(UI.draft, { brand:g('fBrand'), product:g('fProduct'), expiresAt:g('fExp'), barcode:g('fBarcode').replace(/\D/g,''), from:g('fFrom') });
+  if (UI.draft.type === '금액권') { UI.draft.amount = Number(g('fAmount').replace(/\D/g,'')) || null; const b = g('fBalance').replace(/\D/g,''); UI.draft.balance = b === '' ? UI.draft.amount : Number(b); }
+}
+
+/* ---------- 텍스트 파서 (OCR 결과에 쓰는 것과 같은 규칙) ---------- */
+function parseCouponText(text){
+  const out = {};
+  const t = text.replace(/\s+/g,' ');
+  const m = t.match(/(\d{4}|\d{2})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})\s*일?/g);
+  if (m) {
+    const last = m[m.length-1].match(/(\d{4}|\d{2})\D+(\d{1,2})\D+(\d{1,2})/);
+    let y = Number(last[1]); if (y < 100) y += 2000;
+    const mo = Number(last[2]), d = Number(last[3]);
+    if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) out.expiresAt = `${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  }
+  const brand = Object.keys(BRANDS).find(b => t.toLowerCase().includes(b.toLowerCase()));
+  if (brand) out.brand = brand;
+  const bc = t.replace(/[\s-]/g,'').match(/\d{12,20}/); if (bc) out.barcode = bc[0];
+  const amt = t.match(/([\d,]{4,})\s*원/); if (amt && /금액권|상품권|원권/.test(t)) { out.type = '금액권'; out.amount = Number(amt[1].replace(/,/g,'')); }
+  return out;
+}
+
+/* ---------- 사진 처리 ---------- */
+let pickMode = 'many';
+function readImage(file){
+  return new Promise(res => { const fr = new FileReader(); fr.onload = () => {
+    const img = new Image(); img.onload = () => { const cv = document.createElement('canvas'); const sc = Math.min(1, 900/Math.max(img.width,img.height));
+      cv.width = img.width*sc; cv.height = img.height*sc; cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); res({ url: cv.toDataURL('image/jpeg',.82), img }); };
+    img.src = fr.result; }; fr.readAsDataURL(file); });
+}
+async function detectBarcode(img){
+  if (!window.BarcodeDetector) return null;
+  try { const d = new BarcodeDetector(); const r = await d.detect(img); return r[0]?.rawValue || null; } catch(e){ return null; }
+}
+$('#filePick').addEventListener('change', async e => {
+  const files = [...e.target.files]; e.target.value = '';
+  if (!files.length) return;
+  if (pickMode === 'one') {
+    readForm();
+    const { url, img } = await readImage(files[0]);
+    UI.draft.image = url;
+    const code = await detectBarcode(img);
+    if (code) { UI.draft.barcode = code.replace(/\D/g,'') || code; toast('바코드 번호를 읽었어요'); }
+    return render();
+  }
+  toast('사진을 살펴보고 있어요');
+  const found = [];
+  for (const f of files) {
+    const { url, img } = await readImage(f);
+    const code = await detectBarcode(img);
+    found.push({ id:uid(), brand:'', product:'이름을 입력해 주세요', kind:'voucher', type:'교환권', amount:null, balance:null, barcode: code ? code.replace(/\D/g,'') || code : '', expiresAt:null, from:'', message:'', status:'NEEDS_REVIEW', usedAt:null, createdAt:Date.now(), image:url, isDemo:false });
+  }
+  UI.scan = { found }; UI.scanSel = Object.fromEntries(found.map(c => [c.id, true]));
+  closeSheet(); go('scanResult');
+});
+
+/* ---------- 시트 ---------- */
+function openSheet(html, blocking=false){
+  closeSheet(true);
+  $('#overlay').insertAdjacentHTML('beforeend', `<div class="dim" id="dim" ${blocking?'':'data-a="closeSheet"'}></div><div class="sheet" id="sheet" role="dialog" aria-modal="true">${html}</div>`);
+}
+function closeSheet(immediate=false){
+  const dim=$('#dim'), sheet=$('#sheet');
+  if (!dim && !sheet) return;
+  if (immediate || matchMedia('(prefers-reduced-motion: reduce)').matches) { dim?.remove(); sheet?.remove(); return; }
+  [dim,sheet].forEach(el => { if (!el || el.classList.contains('closing')) return; el.classList.add('closing'); el.style.pointerEvents='none'; setTimeout(()=>el.remove(),190); });
+}
+const option = (label, on, a, k) => `<button class="between" style="width:100%;padding:15px 4px;font-size:16px" data-a="${a}" data-k="${k}"><span style="${on?'font-weight:700':''}">${label}</span>${on?ic('check',20,'var(--o)',2.6):''}</button>`;
+
+/* ---------- 사용 처리 ---------- */
+function markUsed(id){
+  const c = S.coupons.find(x => x.id === id); if (!c) return;
+  c.status = 'USED'; c.usedAt = Date.now(); UI.openedCoupon = null; clearTimeout(askTimer);
+  S.notifs.forEach(n => { if (n.couponId === id && n.type === 'ask') n.answered = true; });
+  save();
+}
+
+/* ============================================================
+   이벤트
+   ============================================================ */
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) { if (g.dataset.go === 'edit') UI.draft = null; return go(g.dataset.go); }
+  if (UI.dragEnded && Date.now() - UI.dragEnded < 250 && e.target.closest('#map')) { e.preventDefault(); return; }
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  const a = el.dataset.a, id = el.dataset.id, k = el.dataset.k;
+  if (el.tagName !== 'INPUT') e.preventDefault();
+  const H = ACTIONS[a]; if (H) { e.stopPropagation(); H(el, id, k); }
+});
+const ACTIONS = {
+  back: () => { const map = { login: 'home', edit: R.params.id ? 'detail' : 'wallet', detail: R.params.from || 'wallet', noti:'home' }; go(map[R.name] || 'home', R.name==='edit' && R.params.id ? { id:R.params.id } : {}); },
+  close: () => { clearTimeout(scanTimer); if (!S.onboarded) { UI.scan = null; finishOnboard(); } else go('home'); },
+  closeSheet: () => closeSheet(),
+  login: el => {
+    if (el.dataset.p === 'guest' && !el.dataset.ok) return openSheet(guestSheet());
+    S.user = el.dataset.p; if (S.user !== 'guest') S.lastProvider = S.user; save();
+    if (S.onboarded) { toast(S.user === 'guest' ? '로그인 없이 둘러볼게요' : '로그인했어요'); return go('home'); }
+    go('permPhoto'); },
+  noop: () => {},
+  wTabGo: (el, id, k) => { UI.walletTab = k; UI.walletKind = 'all'; UI.walletQuery = ''; go('wallet'); },
+  wKindGo: (el, id, k) => { UI.walletTab = 'active'; UI.walletKind = k; UI.walletQuery = ''; go('wallet'); },
+  goLogin: () => go('login'),
+  logout: () => { UI.logoutWipe = false; openSheet(logoutSheet()); },
+  logoutWipeToggle: () => { UI.logoutWipe = !UI.logoutWipe; $('#sheet').innerHTML = logoutSheet(); },
+  logoutYes: () => {
+    const prevProv = S.lastProvider;
+    clearTimeout(askTimer); clearTimeout(scanTimer);
+    if (UI.logoutWipe) {
+      try { localStorage.removeItem('keep-v1'); } catch(e){}
+      S = { onboarded:false, user:null, coupons:[], notifs:[], settings:{...DEFAULT_SETTINGS}, lastNotified:{}, lastScan:null, expiryLog:{} };
+    } else { S.user = null; save(); }
+    if (UI.logoutWipe && prevProv) S.lastProvider = prevProv;
+    UI.mapSel = null; UI.openedCoupon = null; closeSheet();
+    go('login'); toast(UI.logoutWipe ? '로그아웃하고 이 기기의 데이터를 지웠어요' : '로그아웃했어요');
+  },
+  scanDemo: () => { closeSheet(); startDemoScan(); },
+  pickPhotos: () => { pickMode = 'many'; $('#filePick').multiple = true; $('#filePick').click(); },
+  pickOne: () => { pickMode = 'one'; $('#filePick').multiple = false; $('#filePick').click(); },
+  scanPause: () => { UI.scan.paused = true; render(); },
+  scanResume: () => { UI.scan.paused = false; tickScan(); },
+  scanToggle: (el, id) => { UI.scanSel[id] = !UI.scanSel[id]; render(); },
+  scanRegister: () => {
+    const sel = UI.scan.found.filter(c => UI.scanSel[c.id]);
+    const known = new Set(S.coupons.map(c => c.barcode).filter(Boolean));
+    let dup = 0;
+    sel.forEach(c => { if (c.barcode && known.has(c.barcode)) { dup++; return; } S.coupons.push(c); known.add(c.barcode); });
+    if (!S.onboarded && sel.some(c => c.isDemo)) S.coupons.push(...demoHistory());
+    save();
+    toast(dup ? `${sel.length - dup}개를 등록했어요 · 이미 있는 ${dup}개는 건너뛰었어요` : `${sel.length}개를 등록했어요`);
+    UI.scan = null; finishOnboard();
+  },
+  finishOnboard: () => { UI.scan = null; finishOnboard(); },
+  notiYes: () => { S.settings.nearby = true; S.settings.expiry = true; S.onboarded = true; save(); runExpiryCheck(); go('home'); },
+  notiExpiryOnly: () => { S.settings.nearby = false; S.settings.expiry = true; S.onboarded = true; save(); runExpiryCheck(); go('home'); },
+  detail: (el, id) => go('detail', { id, from: ['home','wallet','nearby','noti'].includes(R.name) ? R.name : 'wallet' }),
+  useAsk: (el, id) => { const c = S.coupons.find(x => x.id === id); openSheet(`
+    <span style="width:56px;height:56px;border-radius:28px;background:var(--y2);display:flex;align-items:center;justify-content:center">${ic('check',28,'var(--o)',2.4)}</span>
+    <div style="font-size:22px;font-weight:800;line-height:1.4;margin-top:18px">${esc(c.product)}을<br>사용 완료로 바꿀까요?</div>
+    <p class="sub" style="font-size:15px;line-height:1.6;margin-top:10px">예정된 알림은 모두 꺼져요.<br>잘못 눌렀다면 사용 완료 목록에서 되돌릴 수 있어요.</p>
+    <div class="row" style="gap:8px;margin-top:26px"><button class="cta soft" style="flex:1" data-a="closeSheet">취소</button><button class="cta" style="flex:1.4" data-a="useYes" data-id="${id}">네, 썼어요</button></div>`); },
+  useYes: (el, id) => { markUsed(id); closeSheet(); toast('사용 완료로 옮겼어요'); go('wallet'); },
+  restore: (el, id) => { const c = S.coupons.find(x => x.id === id); c.status = (c.expiresAt && ddayOf(c) < 0) ? 'EXPIRED' : 'ACTIVE'; c.usedAt = null; save(); toast('다시 쓸 수 있는 선물로 옮겼어요'); render(); },
+  copy: (el, id) => { const c = S.coupons.find(x => x.id === id); if (!c.barcode) return toast('바코드 번호가 없어요'); navigator.clipboard?.writeText(c.barcode).then(() => toast('바코드 번호를 복사했어요'), () => toast(c.barcode)); },
+  zoom: (el, id) => { const c = S.coupons.find(x => x.id === id); if (!c.barcode) return toast('바코드 번호가 없어요');
+    $('#overlay').insertAdjacentHTML('beforeend', `<div class="dim" id="zoomDim" style="background:#fff;animation:none" data-a="zoomClose"><div class="col" style="position:absolute;inset:0;align-items:center;justify-content:center;gap:18px;padding:30px">
+      <span class="sub" style="font-size:15px">${esc(c.brand)} · ${esc(c.product)}</span><svg id="bcz" style="width:100%;height:150px"></svg><b style="font-size:24px;letter-spacing:3px">${esc(c.barcode)}</b><span class="mute" style="font-size:14px">화면을 누르면 닫혀요</span></div></div>`);
+    try { JsBarcode('#bcz', c.barcode, { format:'CODE128', displayValue:false, margin:0, height:150, width:2.4 }); } catch(e){} },
+  zoomClose: () => $('#zoomDim')?.remove(),
+  orig: (el, id) => { const c = S.coupons.find(x => x.id === id); if (!c.image) return toast(c.isDemo ? '데모 선물은 원본 사진이 없어요' : '원본 사진이 없어요');
+    $('#overlay').insertAdjacentHTML('beforeend', `<div class="dim" id="zoomDim" style="background:#111" data-a="zoomClose"><img src="${c.image}" alt="원본 사진" style="position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%"></div>`); },
+  balance: (el, id) => { const c = S.coupons.find(x => x.id === id); openSheet(`<div style="font-size:22px;font-weight:800">남은 금액을 알려주세요</div><p class="sub" style="margin-top:8px;font-size:15px">처음 금액 ${won(c.amount)}</p>
+    <input class="input" id="balIn" inputmode="numeric" value="${c.balance}" style="margin-top:18px;font-size:20px;font-weight:700" aria-label="남은 금액">
+    <div class="row" style="gap:8px;margin-top:20px"><button class="cta soft" style="flex:1" data-a="closeSheet">취소</button><button class="cta" style="flex:1.4" data-a="balSave" data-id="${id}">저장</button></div>`); setTimeout(() => $('#balIn')?.select(), 50); },
+  balSave: (el, id) => { const c = S.coupons.find(x => x.id === id); const v = Number($('#balIn').value.replace(/\D/g,'')); if (isNaN(v) || v > c.amount) return toast('처음 금액보다 클 수 없어요');
+    c.balance = v; if (v === 0) { markUsed(id); toast('다 썼어요! 사용 완료로 옮겼어요'); } else { save(); toast('남은 금액을 바꿨어요'); } closeSheet(); render(); },
+  expiredHelp: () => openSheet(`<div style="font-size:22px;font-weight:800;line-height:1.4">연장·환불은 보낸 곳에서<br>확인할 수 있어요</div><p class="sub" style="font-size:15px;line-height:1.6;margin-top:10px">카카오톡 선물하기는 선물함 → 쿠폰 상세에서 연장이나 환불 가능 여부를 볼 수 있어요. 상품마다 조건이 달라서 keep!이 가능 여부를 알려드릴 수는 없어요.</p><button class="cta" style="margin-top:24px" data-a="closeSheet">알겠어요</button>`),
+  editC: (el, id) => { UI.draft = null; go('edit', { id }); },
+  fType: (el, id, k) => { readForm(); UI.draft.type = k; render(); },
+  parseText: () => { readForm(); const p = parseCouponText($('#fText').value); if (!Object.keys(p).length) return toast('읽을 수 있는 정보가 없어요');
+    Object.assign(UI.draft, p); render(); toast('읽은 정보로 채웠어요. 맞는지 확인해 주세요'); },
+  saveC: (el, id) => {
+    readForm(); const d = UI.draft;
+    if (!d.brand) return toast('교환처를 입력해 주세요');
+    if (!d.product || d.product === '이름을 입력해 주세요') return toast('상품명을 입력해 주세요');
+    if (d.barcode && S.coupons.some(c => c.barcode === d.barcode && c.id !== id)) return toast('같은 바코드의 선물이 이미 있어요');
+    const kind = d.type === '금액권' ? (BRANDS[d.brand] === 'beauty' ? 'beauty' : 'voucher') : (BRANDS[d.brand] || 'voucher');
+    const status = d.expiresAt ? (ddayOf({expiresAt:d.expiresAt}) < 0 ? 'EXPIRED' : 'ACTIVE') : 'NEEDS_REVIEW';
+    if (id) { const c = S.coupons.find(x => x.id === id); Object.assign(c, { brand:d.brand, product:d.product, type:d.type, amount:d.amount, balance:d.balance, barcode:d.barcode, expiresAt:d.expiresAt||null, from:d.from, image:d.image, kind, status: c.status==='USED' ? 'USED' : status }); }
+    else S.coupons.push({ id:uid(), brand:d.brand, product:d.product, kind, type:d.type, amount:d.amount, balance:d.balance, barcode:d.barcode, expiresAt:d.expiresAt||null, from:d.from, message:'', status, usedAt:null, createdAt:Date.now(), image:d.image, isDemo:false });
+    save(); UI.draft = null; toast(id ? '저장했어요' : '선물을 추가했어요'); runExpiryCheck();
+    go(id ? 'detail' : 'wallet', id ? { id } : {});
+  },
+  deleteC: (el, id) => openSheet(`<div style="font-size:22px;font-weight:800;line-height:1.4">이 선물을 삭제할까요?</div><p class="sub" style="font-size:15px;margin-top:10px">삭제하면 되돌릴 수 없어요. 사진첩의 원본 사진은 그대로 남아요.</p>
+    <div class="row" style="gap:8px;margin-top:24px"><button class="cta soft" style="flex:1" data-a="closeSheet">취소</button><button class="cta" style="flex:1.4;background:var(--warn)" data-a="delYes" data-id="${id}">삭제하기</button></div>`),
+  delYes: (el, id) => { S.coupons = S.coupons.filter(c => c.id !== id); save(); closeSheet(); toast('삭제했어요'); go('wallet'); },
+  wTab: (el, id, k) => { UI.walletTab = k; UI.walletKind = 'all'; render(); },
+  wKind: (el, id, k) => { UI.walletKind = k; render(); },
+  wSort: () => openSheet(`<div style="font-size:20px;font-weight:800;margin-bottom:8px">정렬</div>${[['dday','만료 임박순'],['recent','최근 등록순'],['amount','금액 높은순']].map(([k,l]) => option(l, UI.walletSort===k, 'wSortSet', k)).join('')}`),
+  wSortSet: (el, id, k) => { UI.walletSort = k; closeSheet(); render(); },
+  toggleSearch: () => { UI.searchOpen = !UI.searchOpen; if (!UI.searchOpen) UI.walletQuery = ''; render(); },
+  search: () => { UI.searchOpen = true; UI.walletTab = 'active'; go('wallet'); },
+  mapStore: (el) => { UI.mapSel = el.dataset.s; go('nearby'); },
+  mapSel: (el) => { UI.mapSel = el.dataset.s || null; render(); },
+  mapPin: (el) => { const st = STORES.find(x => x.id === el.dataset.s); if (!st) return; UI.mapSel = st.id; render(); arriveAt(st); },
+  zoomIn: () => zoomBy(1),
+  zoomOut: () => zoomBy(-1),
+  recenter: () => { UI.mapZoomI = 1; UI.mapPan = { x:0, y:0 }; applyMap(); },
+  simWalk: () => {
+    const cands = STORES.filter(s => couponsAt(s).length).sort((a,b) => ddayOf(couponsAt(a)[0]) - ddayOf(couponsAt(b)[0]));
+    if (!cands.length) return toast('근처에서 쓸 수 있는 선물이 없어요');
+    const st = cands.find(x => S.lastNotified[x.id] !== iso(today0())) || cands[0];
+    UI.mapSel = st.id; render(); arriveAt(st);
+  },
+  simForce: () => { closeSheet(); UI.forceQuiet = true; const st = STORES.find(x => x.id === UI.pendingStore); if (st) arriveAt(st); },
+  openNotif: (el) => { const n = S.notifs.find(x => x.id === el.dataset.n); if (!n) return; n.read = true; save(); dismissBanner();
+    if (n.couponId && S.coupons.some(c => c.id === n.couponId)) go('detail', { id:n.couponId, from:'noti' }); else render(); },
+  readAll: () => { S.notifs.forEach(n => n.read = true); save(); render(); },
+  askYes: (el, id) => { markUsed(id); const n = S.notifs.find(x => x.id === el.dataset.n); if (n) { n.answered = true; n.read = true; } save(); dismissBanner(); toast('사용 완료로 옮겼어요'); render(); },
+  askNo: (el) => { const n = S.notifs.find(x => x.id === el.dataset.n); if (n) { n.answered = true; n.read = true; } save(); dismissBanner(); toast('알겠어요. 계속 챙겨드릴게요'); if (R.name==='noti') render(); },
+  tNearby: () => { S.settings.nearby = !S.settings.nearby; save(); render(); },
+  setRadius: () => openSheet(`<div style="font-size:20px;font-weight:800;margin-bottom:4px">알림 반경</div><p class="sub" style="font-size:14px;margin-bottom:8px">매장과 이 거리 안에 들어오면 알려드려요</p>${[100,150,300,500].map(r => option(r+'m', S.settings.radius===r, 'radiusSet', r)).join('')}`),
+  radiusSet: (el, id, k) => { S.settings.radius = Number(k); save(); closeSheet(); render(); },
+  setDays: () => openSheet(daySheet()),
+  dayToggle: (el, id, k) => { const d = Number(k); const s = S.settings; if (k === 'off') s.expiry = !s.expiry; else { s.days = s.days.includes(d) ? s.days.filter(x => x !== d) : s.days.concat(d); s.expiry = true; } save(); $('#sheet').innerHTML = daySheet(); render(); },
+  setQuiet: () => openSheet(`<div style="font-size:20px;font-weight:800;margin-bottom:4px">조용한 시간</div><p class="sub" style="font-size:14px;margin-bottom:8px">이 시간에는 매장 근처 알림을 보내지 않아요</p>${[[23,8],[22,7],[0,9],[0,0]].map(([a,b]) => option(a===b?'사용 안 함':`${hh(a)} – ${hh(b)}`, S.settings.quiet[0]===a&&S.settings.quiet[1]===b, 'quietSet', a+','+b)).join('')}`),
+  quietSet: (el, id, k) => { S.settings.quiet = k.split(',').map(Number); save(); closeSheet(); render(); },
+  rescan: () => go('permPhoto'),
+  addManual: () => { UI.draft = null; go('edit'); },
+  dataSheet: () => openSheet(`<div style="font-size:20px;font-weight:800;margin-bottom:8px">데이터 관리</div>
+    <button class="between" style="width:100%;padding:15px 4px;font-size:16px" data-a="demoReload"><span>데모 선물 다시 넣기</span>${ic('chev',18,'#CBC4B1',2)}</button>
+    <button class="between" style="width:100%;padding:15px 4px;font-size:16px" data-a="clearNotifs"><span>알림 기록 지우기</span>${ic('chev',18,'#CBC4B1',2)}</button>
+    <button class="between" style="width:100%;padding:15px 4px;font-size:16px;color:var(--warn)" data-a="resetAll"><span>모든 데이터 지우고 처음부터</span>${ic('chev',18,'#CBC4B1',2)}</button>`),
+  demoReload: () => { S.coupons = S.coupons.filter(c => !c.isDemo).concat(demoCoupons(), demoHistory()); S.expiryLog = {}; S.lastNotified = {}; save(); runExpiryCheck(); closeSheet(); toast('데모 선물을 다시 넣었어요'); go('home'); },
+  clearNotifs: () => { S.notifs = []; save(); closeSheet(); toast('알림 기록을 지웠어요'); render(); },
+  resetAll: () => { $('#sheet').innerHTML = `<div style="font-size:22px;font-weight:800;line-height:1.4">모든 데이터를 지울까요?</div><p class="sub" style="font-size:15px;margin-top:10px">등록한 선물, 알림, 설정이 모두 지워지고 되돌릴 수 없어요.</p>
+    <div class="row" style="gap:8px;margin-top:24px"><button class="cta soft" style="flex:1" data-a="closeSheet">취소</button><button class="cta" style="flex:1.4;background:var(--warn)" data-a="resetYes">모두 지우기</button></div>`; },
+  resetYes: () => { try { localStorage.removeItem('keep-v1'); } catch(e){} S = { onboarded:false, user:null, coupons:[], notifs:[], settings:{...DEFAULT_SETTINGS}, lastNotified:{}, lastScan:null, expiryLog:{} }; closeSheet(); go('splash'); },
+};
+function daySheet(){
+  const s = S.settings;
+  return `<div class="between" style="margin-bottom:4px"><span style="font-size:20px;font-weight:800">유효기간 알림</span><button data-a="dayToggle" data-k="off"><span class="toggle ${s.expiry?'on':''}"></span></button></div>
+  <p class="sub" style="font-size:14px;margin-bottom:8px">같은 날 만료되는 선물은 알림 하나로 묶어요</p>
+  ${[30,7,3,1,0].map(d => option(d===0?'만료 당일':`${d}일 전`, s.expiry && s.days.includes(d), 'dayToggle', d)).join('')}
+  <button class="cta" style="margin-top:12px" data-a="closeSheet">완료</button>`;
+}
+function logoutSheet(){
+  const name = {kakao:'카카오',apple:'Apple',google:'Google'}[S.user] || '';
+  return `<div style="font-size:22px;font-weight:800;line-height:1.4">이 기기에서<br>로그아웃할까요?</div>
+  <p class="sub" style="font-size:15px;line-height:1.6;margin-top:10px">${name} 계정 연결만 끊어지고, 이 기기에 저장된 선물은 그대로 남아요. 다시 로그인하면 이어서 쓸 수 있어요.</p>
+  <button class="row" style="gap:12px;margin-top:20px;padding:14px;border-radius:14px;background:var(--y1);width:100%;text-align:left" data-a="logoutWipeToggle" role="checkbox" aria-checked="${UI.logoutWipe}">
+    <span class="check ${UI.logoutWipe?'on':''}">${UI.logoutWipe?ic('check',14,'#fff',3):''}</span>
+    <span class="col" style="gap:2px"><b style="font-size:15px">이 기기에 저장된 데이터도 지우기</b><span class="sub" style="font-size:13px">선물, 알림 기록, 설정이 모두 지워지고 되돌릴 수 없어요</span></span></button>
+  <div class="row" style="gap:8px;margin-top:22px"><button class="cta soft" style="flex:1" data-a="closeSheet">취소</button>
+  <button class="cta" style="flex:1.4;${UI.logoutWipe?'background:var(--warn)':''}" data-a="logoutYes">${UI.logoutWipe?'지우고 로그아웃':'로그아웃'}</button></div>`;
+}
+function guestSheet(){
+  return `<div class="between" style="align-items:flex-end"><div style="font-size:22px;font-weight:800;line-height:1.4">로그인 없이<br>둘러볼까요?</div></div>
+  <p class="sub" style="font-size:15px;line-height:1.6;margin-top:10px">쿠폰함, 알림, 주변 매장은 그대로 써볼 수 있어요.</p>
+  <div class="row" style="gap:10px;margin-top:16px;padding:14px;border-radius:16px;background:var(--dd-bg)">${ic('lock',20,'var(--dd-fg)',2.2)}<span style="font-size:14px;line-height:1.5;color:#9A4A12"><b>바코드는 쓸 수 없어요.</b><br>매장에서 보여줄 바코드는 로그인한 뒤에 열려요.</span></div>
+  <div class="col" style="gap:4px;margin-top:22px"><button class="cta" data-a="closeSheet">로그인할게요</button>
+  <button class="text-btn" data-a="login" data-p="guest" data-ok="1">바코드 없이 둘러볼게요</button></div>`;
+}
+function guestLock(){
+  openSheet(`<span class="pose" style="width:48px;height:48px;border-radius:16px">${ic('lock',24,'var(--dd-fg)',2)}</span>
+  <div style="font-size:22px;font-weight:800;line-height:1.4;margin-top:16px">바코드는 로그인하면<br>쓸 수 있어요</div>
+  <p class="sub" style="font-size:15px;line-height:1.6;margin-top:10px">지금은 둘러보는 중이라 바코드를 열 수 없어요.<br>로그인해도 킵해둔 선물은 그대로 남아요.</p>
+  <div class="col" style="gap:4px;margin-top:24px"><button class="cta" data-a="goLogin">로그인하기</button><button class="text-btn" data-a="closeSheet">계속 둘러볼게요</button></div>`);
+}
+function finishOnboard(){ if (S.onboarded) return go('home'); go('permNoti'); }
+
+['zoom','copy','orig','useAsk'].forEach(k => { const f = ACTIONS[k]; ACTIONS[k] = (...a) => isGuest() ? guestLock() : f(...a); });
+ACTIONS.guestLock = () => guestLock();
+/* ---------- 시작 ---------- */
+refreshStatuses();
+if (S.onboarded) runExpiryCheck();
+render();
+</script>
+</body>
+</html>
